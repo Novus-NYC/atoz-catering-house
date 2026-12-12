@@ -2,6 +2,8 @@
 
 Run `npm ci` followed by `npm run dev` to preview changes at `http://127.0.0.1:5170`. The development server rebuilds TypeScript and Tailwind as you edit. Refresh the browser to see your changes.
 
-Edit the page in `index.html`, the interactions in `src/main.ts`, and the Tailwind theme and component styles in `src/styles.css`. The animation code in `src/motion.ts` respects reduced-motion preferences.
+Edit the pages in `scripts/pages.ts`, the shared HTML and social metadata in `scripts/render.ts`, interactions in `src/main.ts`, and Tailwind styles in `src/styles.css`. The animation code in `src/motion.ts` respects reduced-motion preferences.
 
-Run `npm run build` to type-check the source and produce a standalone site in `dist/`. The build also updates the committed `compiled/` files so the root `index.html` can be opened directly.
+The cover and social image illustrate the jerk chicken with generated artwork. The other photos are from the archived site. The contact form prepares a draft for the visitor to send via email.
+
+Run `npm run build` to generate all page directories, type-check TypeScript, compile assets and package the standalone site in `dist/`. Commit the generated HTML and `compiled/` assets with source changes.

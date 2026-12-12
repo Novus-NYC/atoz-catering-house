@@ -4,8 +4,12 @@ import { dirname, join } from "node:path";
 // Assemble a standalone copy with the original mirrors and their relative URLs.
 const files = [
   "index.html",
+  "menus",
+  "services",
+  "kitchen",
+  "contact",
   "compiled",
-  "site/mark.svg",
+  "site",
   "assets",
   "archived-home.html",
   "blank-page.html",

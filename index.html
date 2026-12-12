@@ -7,31 +7,29 @@
   <title>AtoZ Catering House | New York Community Catering</title>
   <meta name="description" content="Scratch-made meals for New York schools, community programs and special events. Plan a menu with AtoZ Catering House in St. Albans, Queens.">
   <link rel="icon" href="site/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="site/house.css">
-  <script defer src="vendor/anime.umd.min.js"></script>
-  <script defer src="site/site-motion.js"></script>
-  <script defer src="site/house.js"></script>
+  <link rel="stylesheet" href="compiled/site.css">
+  <script defer src="compiled/site.js"></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
 <header class="mast">
   <div class="mast-inner">
-    <a href="#top" class="brand"><span class="monogram">A<span>to</span>Z</span> <span class="brand-name">Catering<br> House</span></a>
+    <a href="#top" class="brand inline-flex items-center flex-none"><span class="monogram">A<span>to</span>Z</span> <span class="brand-name">Catering<br> House</span></a>
     <nav aria-label="Main navigation"><a href="#kitchen">Our kitchen</a><a href="#menus">Menus</a><a href="#services">Services</a></nav>
-    <a class="button mast-contact" href="#contact">Get in touch <span class="north-east" aria-hidden="true">↗</span></a>
+    <a class="button mast-contact inline-flex items-center justify-center" href="#contact">Get in touch <span class="north-east" aria-hidden="true">↗</span></a>
   </div>
 </header>
 <main id="main">
 <section class="hero" aria-labelledby="hero-heading">
-  <div class="hero-grid frame">
+  <div class="hero-grid frame grid items-center grid-cols-[.94fr_1.06fr] tablet:grid-cols-[.98fr_1.02fr] mobile:grid-cols-1">
     <div class="hero-copy">
       <p class="place"><span class="pin" aria-hidden="true"></span> St. Albans, Queens <span class="middot" aria-hidden="true">/</span> Since 2008</p>
       <h1 id="hero-heading"><span>Made for</span><span>your table.</span></h1>
       <p class="lead">Home-cooked meals for New York’s schools, community programs, and celebrations.</p>
-      <div class="hero-actions"><a class="button button-dark" href="#contact">Plan a meal <span class="north-east" aria-hidden="true">↗</span></a><a class="plain-link" href="#menus">Explore our menus</a></div>
+      <div class="hero-actions flex items-center"><a class="button button-dark inline-flex items-center justify-center" href="#contact">Plan a meal <span class="north-east" aria-hidden="true">↗</span></a><a class="plain-link" href="#menus">Explore our menus</a></div>
     </div>
-    <figure class="hero-gallery" aria-label="From the AtoZ kitchen">
-      <div class="photo-wrap">
+    <figure class="hero-gallery min-w-0" aria-label="From the AtoZ kitchen">
+      <div class="photo-wrap relative isolate">
         <img id="gallery-image" width="980" height="653" fetchpriority="high" src="assets/885f815586f74d2493ca39e56aa770dd-bfc88fb7490d5fe4.jpg" alt="A chef carrying two freshly plated meals from the kitchen">
         <div class="seal" aria-hidden="true"><span class="fork"></span><span class="spoon"></span></div>
       </div>
@@ -39,22 +37,22 @@
     </figure>
   </div>
 </section>
-<div class="credentials" aria-label="Kitchen credentials"><div class="frame"><span>Minority- &amp; women-owned</span><i aria-hidden="true">✳</i><span>CACFP approved vendor</span><i aria-hidden="true">✳</i><span>DOE approved vendor</span></div></div>
-<section id="kitchen" class="kitchen frame" aria-labelledby="kitchen-title">
+<div class="credentials bg-plum text-paper" aria-label="Kitchen credentials"><div class="frame"><span>Minority- &amp; women-owned</span><i aria-hidden="true">✳</i><span>CACFP approved vendor</span><i aria-hidden="true">✳</i><span>DOE approved vendor</span></div></div>
+<section id="kitchen" class="kitchen frame grid items-center grid-cols-2 mobile:grid-cols-1" aria-labelledby="kitchen-title">
   <div><p class="section-tag">Our kitchen</p><h2 id="kitchen-title">A neighborhood<br>kitchen at heart.</h2></div>
   <div class="kitchen-copy"><p>Our story started in St. Albans in 2008. From daycare centers to senior programs, we cook from scratch for New Yorkers at every stage of life.</p><p>Fresh herbs, traditional spices, and a menu built around the people we’re feeding. That’s what we bring to the table.</p></div>
 </section>
 <section id="menus" class="menus frame" aria-labelledby="menu-title">
   <div class="section-head"><div><p class="section-tag">On the menu</p><h2 id="menu-title">From breakfast on.</h2></div><a class="plain-link" href="#contact">Ask about a menu</a></div>
-  <div class="menu-grid">
+  <div class="menu-grid grid grid-cols-3 mobile:grid-cols-1">
     <article><img src="assets/8f4f45_62c023d537484b22b06dac7d50716688-mv2-f6b2d48aaab87bb7.jpeg" alt="French toast topped with berries and butter" width="420" height="235" loading="lazy"><h3>Breakfast</h3><p>Start the day with a warm plate of French toast and berries.</p></article>
     <article><img src="assets/8f4f45_14aba0a118ef4c959fb7b7687d461fb0-mv2-6f4b7b72d541dc65.jpeg" alt="Mixed green salad with fruit and tomatoes" width="315" height="315" loading="lazy"><h3>Lunch &amp; dinner</h3><p>Fresh mixed greens and home-cooked meals for the midday break or the evening table.</p></article>
     <article><img src="assets/8f4f45_0f8fba46ebc44606a981ba5f180aa1e8-mv2-1a1f1f4b141fad46.jpeg" alt="Colorful school lunch boxes with fruit and vegetables" width="379" height="260" loading="lazy"><h3>Little appetites</h3><p>School meals and snacks for children. Our baby food uses fresh organic ingredients and contains no preservatives.</p></article>
   </div>
   <div class="dietary"><h3>Dietary options</h3><p>Halal-certified meals, vegetarian and gluten-free meals, and organic menus are available. Certified kosher meals are prepared by Pious, Ltd. under the Kashrus supervision of the Five Towns &amp; Far Rockaway VAAD.</p></div>
 </section>
-<section id="services" class="services" aria-labelledby="services-title">
-  <div class="frame services-layout">
+<section id="services" class="services bg-lavender" aria-labelledby="services-title">
+  <div class="frame services-layout grid grid-cols-[.9fr_1.1fr] mobile:grid-cols-1">
     <div class="services-intro"><p class="section-tag">Catering services</p><h2 id="services-title">How we<br>serve you.</h2><p>Daily deliveries, a chef on site, or a special occasion. Find the service that fits your table.</p></div>
     <div class="service-list">
       <details open><summary>Institutional meal delivery <span aria-hidden="true"></span></summary><div><p>We prepare and deliver daily meals for CACFP programs, daycare centers, charter schools, DOE schools, and senior centers. On-site services are also available.</p></div></details>
@@ -64,11 +62,11 @@
     </div>
   </div>
 </section>
-<section id="contact" class="contact frame" aria-labelledby="contact-title">
+<section id="contact" class="contact frame grid items-center grid-cols-2 mobile:grid-cols-1" aria-labelledby="contact-title">
   <div><p class="section-tag">Contact the kitchen</p><h2 id="contact-title">What’s on<br>your table?</h2><p>Tell us who you’re feeding, how many guests you expect, and when you need us.</p></div>
-  <div class="contact-links"><a href="mailto:atozcateringhouse@gmail.com?subject=Catering%20inquiry" class="contact-link"><small>Email us</small><strong>atozcateringhouse@gmail.com</strong><span aria-hidden="true">↗</span></a><a href="tel:+19178568683" class="contact-link"><small>Call us</small><strong>917-856-8683</strong><span aria-hidden="true">↗</span></a><address>199-21 Murdock Avenue<br>St. Albans, NY 11412</address></div>
+  <div class="contact-links"><a href="mailto:atozcateringhouse@gmail.com?subject=Catering%20inquiry" class="contact-link grid grid-cols-[1fr_auto] items-baseline"><small>Email us</small><strong>atozcateringhouse@gmail.com</strong><span aria-hidden="true">↗</span></a><a href="tel:+19178568683" class="contact-link grid grid-cols-[1fr_auto] items-baseline"><small>Call us</small><strong>917-856-8683</strong><span aria-hidden="true">↗</span></a><address>199-21 Murdock Avenue<br>St. Albans, NY 11412</address></div>
 </section>
 </main>
-<footer><div class="frame footer-inner"><a class="brand" href="#top"><span class="monogram">A<span>to</span>Z</span> <span class="brand-name">Catering<br> House</span></a><details class="notice"><summary>Business identity notice</summary><p>AtoZ Catering House does not sell ice cream or operate ice cream trucks. If someone uses our name to offer these services, please contact our kitchen directly.</p></details><a class="top-link" href="#top">Back to top ↑</a></div></footer>
+<footer><div class="frame footer-inner"><a class="brand inline-flex items-center flex-none" href="#top"><span class="monogram">A<span>to</span>Z</span> <span class="brand-name">Catering<br> House</span></a><details class="notice"><summary>Business identity notice</summary><p>AtoZ Catering House does not sell ice cream or operate ice cream trucks. If someone uses our name to offer these services, please contact our kitchen directly.</p></details><a class="top-link" href="#top">Back to top ↑</a></div></footer>
 </body>
 </html>

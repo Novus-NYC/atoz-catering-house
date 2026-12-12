@@ -1,0 +1,23 @@
+{
+  "name": "atoz-catering-house",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "css": "tailwindcss -i ./src/styles.css -o ./compiled/site.css --minify",
+    "js": "esbuild src/main.ts --bundle --format=iife --target=es2022 --minify --outfile=compiled/site.js",
+    "build": "npm run typecheck && npm run css && npm run js && node scripts/package-site.mjs",
+    "dev": "concurrently --kill-others \"npm run css -- --watch=always\" \"npm run js -- --servedir=. --serve=127.0.0.1:5170\""
+  },
+  "dependencies": {
+    "animejs": "4.5.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "4.3.5",
+    "tailwindcss": "4.3.5",
+    "typescript": "5.9.3",
+    "esbuild": "0.28.2",
+    "concurrently": "9.2.1"
+  }
+}

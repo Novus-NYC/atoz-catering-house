@@ -118,3 +118,24 @@ footer :focus-visible{outline-color:var(--leaf)}
 }
 @media(max-width:430px){.credentials .frame{max-width:345px}.credentials .frame span:first-child{width:100%;text-align:center}.credentials i:first-of-type{display:none}.menu-grid{gap:21px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+
+.photo-wrap > .photo-blend { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+    .service-list details { interpolate-size: allow-keywords; }
+    .service-list details::details-content {
+      block-size: 0;
+      overflow: clip;
+      opacity: 0;
+      transition: block-size 360ms cubic-bezier(.22,.75,.22,1), opacity 250ms ease, content-visibility 360ms allow-discrete;
+    }
+    .service-list details[open]::details-content { block-size: auto; opacity: 1; }
+  }
+  .service-list summary span { transition: background-color 240ms, color 240ms; }
+  .service-list summary span::after { transition: transform 270ms ease; }
+  .service-list details[open] summary span::after { display: block; transform: rotate(0); }
+  .north-east, .contact-link > span { transition: transform 280ms cubic-bezier(.2,.75,.25,1); }
+  :is(.button,.contact-link):is(:hover,:focus-visible) :is(.north-east,span:last-child) { transform: translate(2px,-2px); }
+  .gallery-controls button:active { scale: .95; }
+}

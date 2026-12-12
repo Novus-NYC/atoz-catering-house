@@ -1,9 +1,6 @@
 (() => {
   "use strict";
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const animate = (target, options) => {
-    if (!reducedMotion.matches && window.anime?.animate) return window.anime.animate(target, options);
-  };
+  const { animate, photoSwitcher, reveal } = window.siteMotion;
   const slides = [
     {
       src: "assets/885f815586f74d2493ca39e56aa770dd-bfc88fb7490d5fe4.jpg",
@@ -28,8 +25,7 @@
   const controls = document.querySelector(".gallery-controls");
   const seal = document.querySelector(".seal");
   let current = 0;
-  let photoMotion;
-  let sealMotion;
+  const changePicture = photoSwitcher(picture);
   controls.hidden = false;
 
   const formatNumber = value => String(value).padStart(2, "0");
@@ -39,14 +35,13 @@
     const direction = Number(button.dataset.step);
     current = (current + direction + slides.length) % slides.length;
     const slide = slides[current];
-    picture.src = slide.src;
-    picture.alt = slide.alt;
-    caption.textContent = slide.caption;
-    count.textContent = formatNumber(current + 1) + " / " + formatNumber(slides.length);
-    photoMotion?.revert();
-    sealMotion?.revert();
-    photoMotion = animate(picture, { opacity: [0.5, 1], duration: 430, ease: "outCubic" });
-    sealMotion = animate(seal, { rotate: [direction * -18, 0], duration: 650, ease: "outExpo" });
+    const number = current;
+    changePicture(slide.src, slide.alt, null, () => {
+      caption.textContent = slide.caption;
+      count.textContent = formatNumber(number + 1) + " / " + formatNumber(slides.length);
+      animate(caption, { y: [3, 0], duration: 340, ease: "outCubic" });
+      animate(seal, { rotate: (number * 18) + "deg", duration: 560, ease: "outCubic" });
+    });
   });
 
   // Only run the opening treatment at the top. Deep links stay still.
@@ -55,16 +50,8 @@
       y: [14, 0], opacity: [0.35, 1], duration: 680,
       delay: (_element, index) => index * 95, ease: "outCubic"
     });
-    sealMotion = animate(seal, { rotate: [-23, 0], scale: [0.84, 1], duration: 920, ease: "outExpo" });
+    animate(seal, { rotate: [-23, 0], scale: [0.84, 1], duration: 920, ease: "outExpo" });
   }
 
-  for (const detail of document.querySelectorAll(".service-list details")) {
-    let motion;
-    detail.addEventListener("toggle", () => {
-      motion?.revert();
-      if (detail.open && detail.matches(":focus-within")) {
-        motion = animate(detail.querySelector("div"), { opacity: [0.35, 1], y: [-5, 0], duration: 285, ease: "outCubic" });
-      }
-    });
-  }
+  reveal(".kitchen-copy, .menu-grid article, .dietary, .services-intro, .contact-links");
 })();

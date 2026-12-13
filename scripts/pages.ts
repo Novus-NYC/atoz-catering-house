@@ -1,3 +1,4 @@
+import { drawing, stamp } from "./illustrations";
 import { page } from "./render";
 import { chef, delivery, dishes, fruit, spices } from "../src/dishes";
 
@@ -32,7 +33,7 @@ function render(
     ${brand}
     <button class="toggle" aria-controls="navigation" aria-expanded="false">Menu</button>
     <nav id="navigation" aria-label="Main navigation">${navigation}<a class="mobile-only" href="~/contact/">Contact</a></nav>
-    <a class="button" href="~/contact/">Plan catering <span aria-hidden="true">↗</span></a>
+    <a class="button" href="~/contact/" ${slug === "contact" ? 'aria-current="page"' : ""}>Plan catering <span aria-hidden="true">↗</span></a>
   </div>
 </header>
 <main id="main">${content}</main>
@@ -54,12 +55,14 @@ function photoTag(
   sizes: string,
   lazy = false,
 ) {
-  const srcset = photo.files.map(({ width, src }) => `~/${src} ${width}w`).join(", ");
-  return `<img src="~/${photo.src}" alt="${alt}" srcset="${srcset}" sizes="${sizes}"${lazy ? ' loading="lazy"' : ""}>`;
+  const srcset = photo.files
+    .map(({ width, src }) => `~/${src} ${width}w`)
+    .join(", ");
+  return `<img width="${photo.files.at(-1)!.width}" height="${Math.round(photo.files.at(-1)!.width / photo.ratio)}" src="~/${photo.src}" alt="${alt}" srcset="${srcset}" sizes="${sizes}"${lazy ? ' loading="lazy"' : ""}>`;
 }
 
 const splitSizes = "(max-width: 760px) 100vw, max(50vw, min(65vw, 1020px))";
-const seasoning = `<section class="seasoning split">
+const seasoning = `<section class="seasoning split" id="seasoning">
   ${photoTag(spices, dishes[2].alt, splitSizes, true)}
   <div data-reveal><h2>Our house jerk seasoning</h2><p>Fresh Caribbean herbs and traditional Jamaican spices give our mild blend its flavor. Try it on chicken, pork or seafood. We take small and large orders.</p>
   <a class="link" href="~/contact/?service=seasoning">Ask about seasoning ↗</a></div>
@@ -73,14 +76,14 @@ render(
 <section class="hero split">
   <div class="intro">
     <p class="eyebrow">St. Albans, Queens</p>
-    <h1><span>Catering</span> <span>with a little</span> <em>Queens soul.</em></h1>
+    <h1><span>Catering</span> <span>with a little</span> <em>Queens soul.<svg aria-hidden="true" viewBox="0 0 276 17"><path d="M3 14 Q118 -3 273 7 Q209 6 148 13"/></svg></em></h1>
     <p class="lead">Home-cooked meals for New York’s schools, community programs and celebrations.</p>
     <div class="actions"><a class="button" href="~/menus/">Explore menus <span aria-hidden="true">→</span></a><a class="link" href="~/services/">Our services</a></div>
   </div>
   <figure class="hero-photo relative">
-    <div class="image-box"><img id="gallery-image" src="~/${dishes[0].src}" fetchpriority="high" alt="${dishes[0].alt}"></div>
-    <div class="seal"><small>Cooking since</small>2008</div>
-    <figcaption><span id="gallery-caption" aria-live="polite">${dishes[0].caption}</span>
+    <div class="image-box"><img id="gallery-image" width="1254" height="1254" srcset="~/site/jerk-896.avif 896w, ~/site/jerk-1254.avif 1254w" sizes="(max-width:760px) 100vw, max(50vw, 500px)" src="~/${dishes[0].src}" fetchpriority="high" alt="${dishes[0].alt}"></div>
+    ${stamp}
+    <figcaption><div class="plate-note"><span id="plate-count" aria-hidden="true">01 / 04</span><a id="gallery-caption" aria-live="polite" href="~/menus/">${dishes[0].caption}</a></div>
     <div class="controls"><button data-step="-1" aria-label="Previous kitchen photo">←</button><button data-step="1" aria-label="Next kitchen photo">→</button></div></figcaption>
   </figure>
 </section>
@@ -88,9 +91,9 @@ ${credentials}
 <section class="wrap block-pad home-services">
   <div data-reveal><h2>Who’s at<br>your table?</h2><p>From a classroom of little eaters to a room full of relatives, we plan around the people you’re feeding.</p></div>
   <div class="choices" data-reveal>
-    <a href="~/services/#schools">Schools &amp; daycare <span>↗</span></a>
-    <a href="~/services/#community">Community programs <span>↗</span></a>
-    <a href="~/services/#events">Private &amp; corporate events <span>↗</span></a>
+    <a href="~/services/#schools">${drawing("schools")}Schools &amp; daycare <span>↗</span></a>
+    <a href="~/services/#community">${drawing("community")}Community programs <span>↗</span></a>
+    <a href="~/services/#events">${drawing("events")}Private &amp; corporate events <span>↗</span></a>
   </div>
 </section>`,
 );
@@ -98,19 +101,19 @@ ${credentials}
 const menuItems = [
   [
     "Breakfast",
-    "French toast with berries and butter, or a breakfast built around your morning program.",
+    "Start with French toast, butter and fresh berries. Tell us what time your group sits down for breakfast.",
     dishes[1].src,
     "French toast with berries",
   ],
   [
     "Lunch &amp; dinner",
-    "Pair a warm main with mixed greens and seasonal fruit. Ask about mild jerk seasoning for chicken, pork or seafood.",
+    "Ask for mild jerk chicken with rice and peas, plantains and a side of mixed greens with seasonal fruit.",
     "site/mixed-greens.webp",
     "Mixed greens with strawberries, mandarins and olives",
   ],
   [
     "Little appetites",
-    "Lunches and snacks for school and daycare. Our baby foods use fresh organic ingredients and contain no preservatives.",
+    "Ask about wraps, sliced fruit and vegetables for school lunch. We also make baby food with organic ingredients and no preservatives.",
     "site/school-lunch.webp",
     "School lunches with fresh fruit and vegetables",
   ],
@@ -130,7 +133,7 @@ render(
   `
 <div class="wrap block-pad">
   <header class="page-title"><h1>On the menu</h1><p>Every menu starts with your group. Here are a few ways to fill a plate.</p></header>
-  <section aria-label="Meal ideas" class="plates grid">${menuItems.map(([title, copy, src, alt]) => `<article data-reveal>${menuPhoto(src, alt)}<h2>${title}</h2><p>${copy}</p></article>`).join("")}</section>
+  <section aria-label="Meal ideas" class="plates grid">${menuItems.map(([title, copy, src, alt], i) => `<article data-reveal><div class="serving">${menuPhoto(src, alt)}</div><h2>${title}</h2><p>${copy}</p><a class="link" href="~/contact/?service=meals&amp;meal=${["breakfast", "lunch", "school"][i]}">Ask about ${["breakfast", "lunch or dinner", "school meals"][i]} ↗</a></article>`).join("")}</section>
 </div>
 <section class="green"><div class="wrap block-pad home-services">
   <h2>Dietary options</h2>
@@ -186,7 +189,7 @@ render(
         photo,
         alt,
       ]) => `<section id="${id}" class="service" data-reveal>
-${photoTag(photo, alt, "(max-width: 760px) 100vw, min(40vw, 676px)", id !== "schools")}<div><h2>${title}</h2><p>${copy}</p><p>${tip}</p><a class="link" href="~/contact/?service=${service}">Start an inquiry ↗</a></div>
+${photoTag(photo, alt, "(max-width: 760px) 100vw, min(40vw, 676px)", id !== "schools")}<div>${drawing(id)}<h2>${title}</h2><p>${copy}</p><p>${tip}</p><a class="link" href="~/contact/?service=${service}">Start an inquiry ↗</a></div>
 </section>`,
     )
     .join("")}</div>`,
@@ -199,6 +202,7 @@ render(
   `
 <section class="split kitchen"><div class="intro"><h1>Rooted in <em>St. Albans.</em></h1>
 <p>We opened AtoZ Catering House in 2008 in Queens. Our kitchen cooks for New Yorkers at every age, from a baby’s first foods to lunches at the neighborhood senior center.</p>
+<p>For residential programs, our chefs can cook on site. For schools and daycare centers, we prepare meals each day and deliver them to your door.</p>
 <p>We’re a minority- and women-owned business certified by the New York &amp; New Jersey Minority Supplier Development Council.</p>
 <a class="link" href="~/services/">See who we serve ↗</a></div>
 ${photoTag(chef, dishes[3].alt, splitSizes)}</section>
@@ -211,15 +215,27 @@ render(
   "Plan catering with AtoZ in St. Albans. Call 917-856-8683 or prepare a menu request for the kitchen.",
   `
 <section class="wrap block-pad home-services contact">
-<div><h1>Let’s <em>talk food.</em></h1><p>Call or email our kitchen in Queens, or use the form to put together your request.</p><div class="details">${contact}</div></div>
+<div><h1>Let’s <em>talk food.</em></h1><p>Call our Queens kitchen or draft a request here. You’ll review it and send it from your email app.</p><div class="details">${contact}</div></div>
 <form id="inquiry">
+  <div class="ticket"><span>Kitchen inquiry</span><span>St. Albans, NY</span></div>
   <label>Your name<input name="name" autocomplete="name" required maxlength="80" pattern=".*\\S.*"></label>
   <label>What are you planning?<select name="service">
     <option value="meals">School or daycare meals</option><option value="community">Community meal service</option><option value="events">A special event</option><option value="seasoning">A jerk seasoning order</option><option value="other">Other catering request</option>
   </select></label>
   <label id="notes-label" for="notes">Tell us about your group</label><textarea required id="notes" name="notes" rows="5" maxlength="900"></textarea>
-  <p>Review your draft, then send it from your email app.</p>
   <button class="button" type="submit">Prepare email →</button>
   <div id="draft" hidden><h2 tabindex="-1">Your request</h2><p></p><a class="link">Open email app ↗</a></div>
 </form></section>`,
+);
+
+render(
+  "404",
+  "Page not found",
+  "Find catering menus and services in Queens.",
+  `
+<section class="missing wrap">
+  <p>404</p><div><h1>Off the <em>menu.</em></h1>
+  <p>We couldn’t find that page. Take a look at what the kitchen is serving.</p>
+  <a class="button" href="~/menus/">Explore menus <span>→</span></a></div>
+</section>`,
 );

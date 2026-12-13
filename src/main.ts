@@ -1,3 +1,4 @@
+import { swipe } from "./swipe";
 import { stagger } from "animejs";
 import { animate, photoSwitcher, reveal } from "./motion";
 import { element } from "./dom";
@@ -37,27 +38,53 @@ const picture = document.querySelector<HTMLImageElement>("#gallery-image");
 if (picture) {
   let index = 0;
   const show = photoSwitcher(picture);
-  const caption = element("#gallery-caption");
+  const caption = element<HTMLAnchorElement>("#gallery-caption");
+  const destinations = [
+    "menus/",
+    "menus/",
+    "menus/#seasoning",
+    "services/#events",
+  ];
+  let angle = 0;
+  const turn = (step: number) => {
+    index = (index + step + dishes.length) % dishes.length;
+    const slide = dishes[index];
+    let src: string = slide.src;
+    if ("files" in slide) {
+      // Cover may crop away the sides, so account for the frame height too.
+      const width = Math.max(
+        picture.clientWidth,
+        picture.clientHeight * slide.ratio,
+      );
+      const target = width * window.devicePixelRatio;
+      src = slide.files.find((file) => file.width >= target)?.src ?? src;
+    }
+    show(src, slide.alt, null, () => {
+      caption.textContent = slide.caption;
+      caption.href = destinations[index];
+      element("#plate-count").textContent = `0${index + 1} / 04`;
+      angle += step * 45;
+      animate(".seal svg:first-child", {
+        rotate: angle,
+        duration: 610,
+        ease: "outCubic",
+      });
+      animate(caption, { y: [5, 0], duration: 360, ease: "outCubic" });
+    });
+  };
   document
     .querySelectorAll<HTMLButtonElement>("[data-step]")
     .forEach((button) => {
-      button.onclick = () => {
-        index =
-          (index + Number(button.dataset.step) + dishes.length) % dishes.length;
-        const slide = dishes[index];
-        let src: string = slide.src;
-        if ("files" in slide) {
-          // Cover may crop away the sides, so account for the frame height too.
-          const width = Math.max(picture.clientWidth, picture.clientHeight * slide.ratio);
-          const target = width * window.devicePixelRatio;
-          src = slide.files.find((file) => file.width >= target)?.src ?? src;
-        }
-        show(src, slide.alt, null, () => {
-          caption.textContent = slide.caption;
-          animate(caption, { y: [5, 0], duration: 360, ease: "outCubic" });
-        });
-      };
+      button.onclick = () => turn(Number(button.dataset.step));
     });
+  const frame = element<HTMLElement>(".hero-photo");
+  swipe(frame, turn);
+  frame.onkeydown = (event) => {
+    if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+      event.preventDefault();
+      turn(event.key === "ArrowRight" ? 1 : -1);
+    }
+  };
   animate(".seal", {
     scale: [0.8, 1],
     rotate: [-23, -10],
@@ -78,6 +105,15 @@ if (form) {
   };
   const service = new URLSearchParams(location.search).get("service");
   if (service && Object.hasOwn(labels, service)) select.value = service;
+  const meal = new URLSearchParams(location.search).get("meal");
+  const topics = new Map([
+    ["breakfast", "breakfast"],
+    ["lunch", "lunch or dinner"],
+    ["school", "school meals"],
+  ]);
+  const topic = topics.get(meal ?? "");
+  if (topic && service === "meals" && !notes.value)
+    notes.value = "I’m interested in " + topic + ". ";
   const draft = element("#draft");
   function refresh() {
     element("#notes-label").textContent = labels[select.value];
@@ -108,7 +144,7 @@ if (!location.hash && scrollY < 20)
   animate("h1 > span,h1 > em,.page-title h1,.lead,.actions", {
     opacity: [0.6, 1],
     y: [16, 0],
-    delay: stagger(85),
+    delay: stagger(65),
     duration: 730,
     ease: "outCubic",
   });

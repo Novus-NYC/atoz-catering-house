@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://atoz-catering-house-v34a.vercel.app/sitemap.xml

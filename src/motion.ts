@@ -38,6 +38,7 @@ export function photoSwitcher(base: HTMLImageElement) {
   ) {
     const ticket = ++request;
     const commit = () => {
+      base.removeAttribute("srcset");
       base.src = src;
       base.alt = alt;
       if (position) base.style.objectPosition = position;
@@ -69,9 +70,10 @@ export function photoSwitcher(base: HTMLImageElement) {
     (layers.at(-1) || base).after(next);
     layers.push(next);
     animate(next, {
-      opacity: [0, 1],
-      duration: 440,
-      ease: "inOutSine",
+      clipPath: ["circle(0% at 50% 50%)", "circle(72% at 50% 50%)"],
+      opacity: 1,
+      duration: 590,
+      ease: "outCubic",
       onComplete() {
         const index = layers.indexOf(next);
         if (index < 0) return;

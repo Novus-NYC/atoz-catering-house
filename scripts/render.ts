@@ -25,6 +25,23 @@ copyFileSync(
   "compiled/Fraunces-LICENSE.txt",
 );
 
+const routes = ["", "menus", "services", "kitchen", "contact"];
+writeFileSync(
+  "robots.txt",
+  `User-agent: *
+Allow: /
+Sitemap: ${origin}/sitemap.xml
+`,
+);
+writeFileSync(
+  "sitemap.xml",
+  `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${routes.map((route) => `  <url><loc>${origin}/${route ? route + "/" : ""}</loc></url>`).join("\n")}
+</urlset>
+`,
+);
+
 export function page(
   slug: string,
   title: string,
@@ -32,17 +49,44 @@ export function page(
   content: string,
 ) {
   const path = slug ? slug + "/" : "";
-  const root = slug ? "../" : "./";
+  const missing = slug === "404";
+  const root = missing ? "/" : slug ? "../" : "./";
   const name = slug ? title + " | " + brand : brand;
   const html = `<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <style>@view-transition { navigation: auto; }</style>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fff8e8">
   <title>${slug ? name : brand + " | " + title}</title>
   <meta name="description" content="${description}">
-  <link rel="canonical" href="${origin}/${path}">
+  ${
+    missing
+      ? '<meta name="robots" content="noindex">'
+      : `<link rel="canonical" href="${origin}/${path}">
+  <script type="application/ld+json">${JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: name.replaceAll("&amp;", "&"),
+    description,
+    url: origin + "/" + path,
+    about: {
+      "@type": "FoodEstablishment",
+      name: brand,
+      url: origin,
+      telephone: "+19178568683",
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "199-21 Murdock Avenue",
+        addressLocality: "St. Albans",
+        addressRegion: "NY",
+        postalCode: "11412",
+        addressCountry: "US",
+      },
+    },
+  })}</script>`
+  }
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="${brand}">
   <meta property="og:title" content="${name}">
@@ -52,6 +96,8 @@ export function page(
   <meta property="og:image:alt" content="Jerk chicken with rice, peas and plantains">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta name="twitter:title" content="${name}">
+  <meta name="twitter:description" content="${description}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="${origin}/compiled/share.jpg">
   <link rel="icon" href="~/site/mark.svg?v=2" type="image/svg+xml">
@@ -66,6 +112,9 @@ export function page(
 </body>
 </html>
 `;
-  if (slug) mkdirSync(slug, { recursive: true });
-  writeFileSync(path + "index.html", html.replaceAll("~/", root));
+  if (slug && !missing) mkdirSync(slug, { recursive: true });
+  writeFileSync(
+    missing ? "404.html" : path + "index.html",
+    html.replaceAll("~/", root),
+  );
 }

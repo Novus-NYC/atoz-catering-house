@@ -5,7 +5,7 @@ export const dishes = [
     caption: "Jerk chicken, rice & peas",
   },
   {
-    src: "assets/8f4f45_62c023d537484b22b06dac7d50716688-mv2-f6b2d48aaab87bb7.jpeg",
+    src: "site/french-toast.webp",
     alt: "A stack of French toast with berries and butter",
     caption: "French toast & berries",
   },

@@ -94,16 +94,24 @@ const menuItems = [
   [
     "Lunch &amp; dinner",
     "Pair a warm main with mixed greens and seasonal fruit. Ask about mild jerk seasoning for chicken, pork or seafood.",
-    "assets/8f4f45_14aba0a118ef4c959fb7b7687d461fb0-mv2-6f4b7b72d541dc65.jpeg",
-    "Mixed greens with fruit and tomatoes",
+    "site/mixed-greens.webp",
+    "Mixed greens with strawberries, mandarins and olives",
   ],
   [
     "Little appetites",
     "Lunches and snacks for school and daycare. Our baby foods use fresh organic ingredients and contain no preservatives.",
-    "assets/8f4f45_0f8fba46ebc44606a981ba5f180aa1e8-mv2-1a1f1f4b141fad46.jpeg",
+    "site/school-lunch.webp",
     "School lunches with fresh fruit and vegetables",
   ],
 ];
+
+function menuPhoto(src: string, alt: string) {
+  const base = src.replace(/\.webp$/, "");
+  return `<img src="~/${src}" alt="${alt}" width="1448" height="1086"
+    srcset="~/${base}-640.webp 640w, ~/${base}-960.webp 960w, ~/${src} 1448w"
+    sizes="(max-width: 760px) 89vw, min(27.67vw, 473px)">`;
+}
+
 render(
   "menus",
   "Menus & dietary options",
@@ -111,7 +119,7 @@ render(
   `
 <div class="wrap block-pad">
   <header class="page-title"><h1>On the menu</h1><p>Every menu starts with your group. Here are a few ways to fill a plate.</p></header>
-  <section aria-label="Meal ideas" class="plates grid">${menuItems.map(([title, copy, src, alt]) => `<article data-reveal><img src="~/${src}" alt="${alt}"><h2>${title}</h2><p>${copy}</p></article>`).join("")}</section>
+  <section aria-label="Meal ideas" class="plates grid">${menuItems.map(([title, copy, src, alt]) => `<article data-reveal>${menuPhoto(src, alt)}<h2>${title}</h2><p>${copy}</p></article>`).join("")}</section>
 </div>
 <section class="green"><div class="wrap block-pad home-services">
   <h2>Dietary options</h2>

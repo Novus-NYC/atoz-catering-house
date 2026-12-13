@@ -94,22 +94,14 @@
     gap: 18px;
   }
   .brand {
-    @apply inline-flex items-center font-display text-redhouse font-bold;
-    line-height: 1;
-    font-size: clamp(39px, 3.7vw, 67px);
-    letter-spacing: -0.085em;
+    @apply inline-block text-redhouse;
+    width: clamp(155px, 14vw, 196px);
+    flex: none;
+    vertical-align: middle;
   }
-  .brand span {
-    font-size: 0.59em;
-    font-style: italic;
-    margin: 0 0.1em 0.04em 0.045em;
-  }
-  .brand small {
-    @apply font-sans uppercase font-extrabold;
-    line-height: 1.02;
-    letter-spacing: 0.035em;
-    font-size: 0.245em;
-    margin: 0.32em 0 0 0.85em;
+  .brand svg {
+    width: 100%;
+    height: auto;
   }
   .mast nav,
   .actions {
@@ -515,7 +507,7 @@
       display: none;
     }
     .brand {
-      font-size: 34px;
+      width: min(38vw, 150px);
     }
     .split,
     .home-services,
@@ -603,7 +595,7 @@
   }
   @media (max-width: 380px) {
     .brand {
-      font-size: 29px;
+      width: 35vw;
     }
     .mast .button {
       padding: 8px 11px;

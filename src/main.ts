@@ -45,7 +45,14 @@ if (picture) {
         index =
           (index + Number(button.dataset.step) + dishes.length) % dishes.length;
         const slide = dishes[index];
-        show(slide.src, slide.alt, null, () => {
+        let src: string = slide.src;
+        if ("files" in slide) {
+          // Cover may crop away the sides, so account for the frame height too.
+          const width = Math.max(picture.clientWidth, picture.clientHeight * slide.ratio);
+          const target = width * window.devicePixelRatio;
+          src = slide.files.find((file) => file.width >= target)?.src ?? src;
+        }
+        show(src, slide.alt, null, () => {
           caption.textContent = slide.caption;
           animate(caption, { y: [5, 0], duration: 360, ease: "outCubic" });
         });

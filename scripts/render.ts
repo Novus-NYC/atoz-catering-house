@@ -54,7 +54,8 @@ export function page(
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="${origin}/compiled/share.jpg">
-  <link rel="icon" href="~/site/mark.svg" type="image/svg+xml">
+  <link rel="icon" href="~/site/mark.svg?v=2" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="~/site/apple-touch-icon.png">
   <link rel="preload" href="~/compiled/display.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="~/compiled/site.css">
   <script defer src="~/compiled/site.js"></script>

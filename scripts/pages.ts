@@ -1,7 +1,7 @@
 import { page } from "./render";
-import { dishes } from "../src/dishes";
+import { chef, delivery, dishes, fruit, spices } from "../src/dishes";
 
-const brand = `<a class="brand" href="~/" aria-label="AtoZ Catering House home">A<span>to</span>Z<small>Catering<br>House</small></a>`;
+const brand = `<a class="brand" href="~/" aria-label="AtoZ Catering House home"><svg viewBox="0 0 252 84" aria-hidden="true"><use href="~/site/atoz.svg#logo"></use></svg></a>`;
 const links = [
   ["menus", "Menus"],
   ["services", "Services"],
@@ -48,8 +48,19 @@ function render(
 }
 
 const credentials = `<ul class="credentials"><li>Minority &amp; women owned</li><li>CACFP approved vendor</li><li>DOE approved vendor</li></ul>`;
+function photoTag(
+  photo: typeof chef,
+  alt: string,
+  sizes: string,
+  lazy = false,
+) {
+  const srcset = photo.files.map(({ width, src }) => `~/${src} ${width}w`).join(", ");
+  return `<img src="~/${photo.src}" alt="${alt}" srcset="${srcset}" sizes="${sizes}"${lazy ? ' loading="lazy"' : ""}>`;
+}
+
+const splitSizes = "(max-width: 760px) 100vw, max(50vw, min(65vw, 1020px))";
 const seasoning = `<section class="seasoning split">
-  <img src="~/${dishes[2].src}" alt="${dishes[2].alt}" loading="lazy">
+  ${photoTag(spices, dishes[2].alt, splitSizes, true)}
   <div data-reveal><h2>Our house jerk seasoning</h2><p>Fresh Caribbean herbs and traditional Jamaican spices give our mild blend its flavor. Try it on chicken, pork or seafood. We take small and large orders.</p>
   <a class="link" href="~/contact/?service=seasoning">Ask about seasoning ↗</a></div>
 </section>`;
@@ -136,8 +147,8 @@ const services = [
     "We cook and deliver daily meals for daycare centers, charter schools, DOE schools and CACFP programs. On-site meal service is also available.",
     "Tell us your age groups, meal periods and daily headcount.",
     "meals",
-    "assets/8f4f45_cbbcd17b11bc497592b2a9be85be5ee8-mv2-0090924a6693f8da.jpeg",
-    "Fresh fruit arranged in a rainbow",
+    fruit,
+    "Fruit and vegetables arranged in a rainbow-colored heart",
   ],
   [
     "community",
@@ -145,7 +156,7 @@ const services = [
     "We deliver daily meals to senior centers. For DHS residential programs, a professional chef and kitchen staff can manage your kitchen and cook on site.",
     "Let us know your location, service schedule and whether you need on-site staff.",
     "community",
-    "assets/1b6a987f1e314d489ccd4eb119de5e54-6c125a26c99cc725.jpg",
+    delivery,
     "Loading boxes for delivery",
   ],
   [
@@ -154,10 +165,10 @@ const services = [
     "Bring everyone together at home, at the office or in an event space. We’ll plan a menu for your family celebration or company gathering.",
     "Start with your date, venue and estimated guest count.",
     "events",
-    dishes[3].src,
+    chef,
     dishes[3].alt,
   ],
-];
+] as const;
 render(
   "services",
   "Catering services",
@@ -172,10 +183,10 @@ render(
         copy,
         tip,
         service,
-        src,
+        photo,
         alt,
       ]) => `<section id="${id}" class="service" data-reveal>
-<img src="~/${src}" alt="${alt}"><div><h2>${title}</h2><p>${copy}</p><p>${tip}</p><a class="link" href="~/contact/?service=${service}">Start an inquiry ↗</a></div>
+${photoTag(photo, alt, "(max-width: 760px) 100vw, min(40vw, 676px)", id !== "schools")}<div><h2>${title}</h2><p>${copy}</p><p>${tip}</p><a class="link" href="~/contact/?service=${service}">Start an inquiry ↗</a></div>
 </section>`,
     )
     .join("")}</div>`,
@@ -190,7 +201,7 @@ render(
 <p>We opened AtoZ Catering House in 2008 in Queens. Our kitchen cooks for New Yorkers at every age, from a baby’s first foods to lunches at the neighborhood senior center.</p>
 <p>We’re a minority- and women-owned business certified by the New York &amp; New Jersey Minority Supplier Development Council.</p>
 <a class="link" href="~/services/">See who we serve ↗</a></div>
-<img src="~/${dishes[3].src}" alt="${dishes[3].alt}"></section>
+${photoTag(chef, dishes[3].alt, splitSizes)}</section>
 ${credentials}${seasoning}`,
 );
 

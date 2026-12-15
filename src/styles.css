@@ -1008,3 +1008,14 @@
   .menu-groups h2 { font-size: clamp(34px, 3.5vw, 60px); }
   @media (max-width: 760px) { .institutional, .menu-groups { grid-template-columns: 1fr; gap: 32px; } .brand img { max-height: 60px; } }
 }
+
+@layer components {
+  .institutional-details { display: grid; grid-template-columns: 1fr 1fr; gap: 7%; border-top: 1px solid #344d4745; }
+  .institutional-details h2, .team h2 { font-size: clamp(36px, 4vw, 66px); }
+  .institutional-details ul { list-style: disc; padding-left: 1.25em; margin-top: 1em; line-height: 1.7; }
+  .team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; margin-top: 2em; background: #344d4745; border: 1px solid #344d4745; }
+  .team-grid li { display: flex; flex-direction: column; gap: 0.5em; padding: 1.4em; background: var(--color-paper); }
+  .team-grid strong { font-family: var(--font-display); font-size: 1.3em; }
+  .team-grid span { line-height: 1.5; }
+  @media (max-width: 760px) { .institutional-details, .team-grid { grid-template-columns: 1fr; } .institutional-details { gap: 42px; } }
+}

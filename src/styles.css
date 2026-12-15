@@ -997,8 +997,11 @@
   .institutional { display: grid; grid-template-columns: 1fr 0.9fr; gap: 7%; align-items: center; border-top: 1px solid #344d4745; }
   .institutional img { width: 100%; aspect-ratio: 1.15; object-fit: cover; border-radius: 12px; }
   .institutional .button { margin-right: 1.2em; }
-  .service-text, .service-text:nth-child(even) { display: block; }
-  .service-text > div { max-width: 70ch; }
+  .service-photo { position: relative; min-width: 0; }
+  .service-photo img { width: 100%; aspect-ratio: 1.35; object-fit: cover; border-radius: 12px; }
+  .service-photo figcaption { position: static; display: block; padding: 7px 0 0; color: #344d47; background: none; font-size: 0.75rem; }
+  .service:nth-child(even) .service-photo { order: 1; }
+  @media (max-width: 760px) { .service:nth-child(even) .service-photo { order: 0; } }
   .menu-groups { display: grid; grid-template-columns: 1fr 1fr; gap: 3vw; }
   .menu-groups section { padding: clamp(28px, 4vw, 64px); background: #e9ede5; border-radius: 12px; }
   .menu-groups section + section { background: #f0e9df; }

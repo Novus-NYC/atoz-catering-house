@@ -61,6 +61,10 @@ function photoTag(
   return `<img width="${photo.files.at(-1)!.width}" height="${Math.round(photo.files.at(-1)!.width / photo.ratio)}" src="~/${photo.src}" alt="${alt}" srcset="${srcset}" sizes="${sizes}"${lazy ? ' loading="lazy"' : ""}>`;
 }
 
+function stockPhoto(name: string, alt: string) {
+  return `<figure class="service-photo"><img src="~/site/${name}-stock.jpg" alt="${alt}" width="1400" height="933" loading="lazy"><figcaption>Illustrative photo</figcaption></figure>`;
+}
+
 const splitSizes = "(max-width: 760px) 100vw, max(50vw, min(65vw, 1020px))";
 const seasoning = `<section class="seasoning split" id="seasoning">
   ${photoTag(spices, dishes[2].alt, splitSizes, true)}
@@ -125,13 +129,13 @@ render(
 <div class="wrap services">
 <section id="institutional" class="institutional block-pad" data-reveal>
   <div><p class="eyebrow">Our main service</p><h2>Institutional catering</h2><p>We prepare meals for CACFP daycares and senior centers, NSLP charter schools, DOE programs, DHS homeless shelters and private programs.</p><p>Our on-staff registered dietitian plans menus with USDA meal patterns and special dietary needs in mind. For CACFP and NSLP programs, we also help prepare for administrative reviews with menu documentation, production records and monthly compliance check-ins.</p><a class="button" href="~/contact/?service=meals">Discuss your program ↗</a><a class="link" href="~/menus/">Explore institutional menus ↗</a></div>
-  ${photoTag(delivery, "Loading boxes for delivery", "(max-width: 760px) 100vw, 45vw")}
+  ${stockPhoto("institutional", "A bowl of rice and vegetables")}
 </section>
 <section id="seniors" class="service" data-reveal>${photoTag(delivery, "Loading boxes for delivery", "(max-width: 760px) 100vw, 40vw", true)}<div>${drawing("community")}<h2>Senior meal prep &amp; delivery</h2><p>We offer meal preparation and delivery services to seniors in our communities. Contact us to discuss your needs and location.</p><a class="link" href="~/contact/?service=seniors">Ask about senior meals ↗</a></div></section>
 <section id="events" class="service" data-reveal>${photoTag(chef, dishes[0].alt, "(max-width: 760px) 100vw, 40vw", true)}<div>${drawing("events")}<h2>Corporate &amp; private catering</h2><p>Bring people together for a company gathering or private celebration. We’ll discuss a menu for your occasion.</p><a class="link" href="~/contact/?service=events">Plan your gathering ↗</a></div></section>
-<section id="food-truck" class="service service-text" data-reveal><div>${drawing("events")}<h2>Special events food truck</h2><p>Bring our food truck on-site for your special event. Tell us your date, location and guest count.</p><a class="link" href="~/contact/?service=truck">Ask about the food truck ↗</a></div></section>
-<section id="event-space" class="service service-text" data-reveal><div>${drawing("events")}<h2>Event space &amp; catering</h2><p>Gather in our indoor or outdoor event space with catering services for your occasion.</p><a class="link" href="~/contact/?service=space">Ask about event space ↗</a></div></section>
-<section id="dine-in" class="service service-text" data-reveal><div>${drawing("community")}<h2>Full-service dine-in restaurant</h2><p>Join us for a meal at our Rockaway Park restaurant. Contact us for dining details.</p><a class="link" href="~/contact/?service=dining">Ask about dining ↗</a></div></section>
+<section id="food-truck" class="service" data-reveal>${stockPhoto("food-truck", "A food truck at an outdoor event")}<div>${drawing("events")}<h2>Special events food truck</h2><p>Bring our food truck on-site for your special event. Tell us your date, location and guest count.</p><a class="link" href="~/contact/?service=truck">Ask about the food truck ↗</a></div></section>
+<section id="event-space" class="service" data-reveal>${stockPhoto("event-space", "A table set for an event")}<div>${drawing("events")}<h2>Event space &amp; catering</h2><p>Gather in our indoor or outdoor event space with catering services for your occasion.</p><a class="link" href="~/contact/?service=space">Ask about event space ↗</a></div></section>
+<section id="dine-in" class="service" data-reveal>${stockPhoto("dining", "A restaurant dining room")}<div>${drawing("community")}<h2>Full-service dine-in restaurant</h2><p>Join us for a meal at our Rockaway Park restaurant. Contact us for dining details.</p><a class="link" href="~/contact/?service=dining">Ask about dining ↗</a></div></section>
 </div>`,
 );
 

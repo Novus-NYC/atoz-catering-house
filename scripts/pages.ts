@@ -1,8 +1,8 @@
 import { drawing, stamp } from "./illustrations";
 import { page } from "./render";
-import { chef, delivery, dishes, fruit, spices } from "../src/dishes";
+import { chef, delivery, dishes, spices } from "../src/dishes";
 
-const brand = `<a class="brand" href="~/" aria-label="AtoZ Catering House home"><svg viewBox="0 0 252 84" aria-hidden="true"><use href="~/site/atoz.svg#logo"></use></svg></a>`;
+const brand = `<a class="brand" href="~/" aria-label="AtoZ Catering House home"><img src="~/site/client-logo.png" width="160" height="97" alt="AtoZ Catering House"></a>`;
 const links = [
   ["menus", "Menus"],
   ["services", "Services"],
@@ -10,7 +10,7 @@ const links = [
 ];
 const contact = `<a href="mailto:atozcateringhouse@gmail.com">atozcateringhouse@gmail.com</a>
 <a href="tel:+19178568683">917-856-8683</a>
-<address>199-21 Murdock Avenue<br>St. Albans, NY 11412</address>`;
+<address>112-16 Rockaway Beach Boulevard<br>Rockaway Park, NY 11694</address>`;
 
 function render(
   slug: string,
@@ -39,7 +39,7 @@ function render(
 <main id="main">${content}</main>
 <footer><div class="wrap">
   <div class="foot-grid grid">
-    <div>${brand}<p>St. Albans, Queens · Since 2008</p></div>
+    <div>${brand}<p>Rockaway Park, Queens · Since 2008</p></div>
     <nav aria-label="Footer">${navigation}<a href="~/contact/">Contact</a></nav>
     <div class="details">${contact}</div>
   </div>
@@ -71,156 +71,96 @@ const seasoning = `<section class="seasoning split" id="seasoning">
 render(
   "",
   "Catering in Queens, New York",
-  "Scratch-made meals for New York schools, community programs and celebrations. Based in St. Albans, Queens since 2008.",
+  "Scratch-made meals for New York schools, community programs and celebrations. Based in Rockaway Park, Queens since 2008.",
   `
 <section class="hero split">
   <div class="intro">
-    <p class="eyebrow">St. Albans, Queens</p>
+    <p class="eyebrow">Rockaway Park, Queens</p>
     <h1><span>Catering</span> <span>with a little</span> <em>Queens soul.<svg aria-hidden="true" viewBox="0 0 276 17"><path d="M3 14 Q118 -3 273 7 Q209 6 148 13"/></svg></em></h1>
-    <p class="lead">Home-cooked meals for New York’s schools, community programs and celebrations.</p>
-    <div class="actions"><a class="button" href="~/menus/">Explore menus <span aria-hidden="true">→</span></a><a class="link" href="~/services/">Our services</a></div>
+    <p class="lead">Scratch-cooked meals for schools, daycares, senior centers and community programs, with catering for gatherings of every kind.</p>
+    <div class="actions"><a class="button" href="~/services/#institutional">Institutional catering <span aria-hidden="true">→</span></a><a class="link" href="~/services/">Our services</a></div>
   </div>
   <figure class="hero-photo relative">
-    <div class="image-box"><img id="gallery-image" width="1254" height="1254" srcset="~/site/jerk-896.avif 896w, ~/site/jerk-1254.avif 1254w" sizes="(max-width:760px) 100vw, max(50vw, 500px)" src="~/${dishes[0].src}" fetchpriority="high" alt="${dishes[0].alt}"></div>
+    <div class="image-box"><img id="gallery-image" width="3000" height="2000" src="~/${dishes[0].src}" fetchpriority="high" alt="${dishes[0].alt}"></div>
     ${stamp}
-    <figcaption><div class="plate-note"><span id="plate-count" aria-hidden="true">01 / 04</span><a id="gallery-caption" aria-live="polite" href="~/menus/">${dishes[0].caption}</a></div>
+    <figcaption><div class="plate-note"><span id="plate-count" aria-hidden="true">1 / 3</span><a id="gallery-caption" aria-live="polite" href="~/services/">${dishes[0].caption}</a></div>
     <div class="controls"><button data-step="-1" aria-label="Previous kitchen photo">←</button><button data-step="1" aria-label="Next kitchen photo">→</button></div></figcaption>
   </figure>
 </section>
 ${credentials}
 <section class="wrap block-pad home-services">
-  <div data-reveal><h2>Who’s at<br>your table?</h2><p>From a classroom of little eaters to a room full of relatives, we plan around the people you’re feeding.</p></div>
+  <div data-reveal><p class="eyebrow">Our main service</p><h2>Meals for the communities you serve.</h2><p>Institutional catering is at the heart of our kitchen. We support schools, daycares, senior centers, shelters and private programs with meals planned for their communities.</p><a class="link" href="~/services/#institutional">Explore institutional catering ↗</a></div>
   <div class="choices" data-reveal>
-    <a href="~/services/#schools">${drawing("schools")}Schools &amp; daycare <span>↗</span></a>
-    <a href="~/services/#community">${drawing("community")}Community programs <span>↗</span></a>
-    <a href="~/services/#events">${drawing("events")}Private &amp; corporate events <span>↗</span></a>
+    <a href="~/services/#seniors">${drawing("community")}Senior meal delivery <span>↗</span></a>
+    <a href="~/services/#events">${drawing("events")}Corporate &amp; private catering <span>↗</span></a>
+    <a href="~/services/#food-truck">${drawing("events")}Special events food truck <span>↗</span></a>
+    <a href="~/services/#event-space">${drawing("events")}Event space &amp; catering <span>↗</span></a>
+    <a href="~/services/#dine-in">${drawing("community")}Dine-in restaurant <span>↗</span></a>
   </div>
 </section>`,
 );
 
-const menuItems = [
-  [
-    "Breakfast",
-    "Start with French toast, butter and fresh berries. Tell us what time your group sits down for breakfast.",
-    dishes[1].src,
-    "French toast with berries",
-  ],
-  [
-    "Lunch &amp; dinner",
-    "Ask for mild jerk chicken with rice and peas, plantains and a side of mixed greens with seasonal fruit.",
-    "site/mixed-greens.webp",
-    "Mixed greens with strawberries, mandarins and olives",
-  ],
-  [
-    "Little appetites",
-    "Ask about wraps, sliced fruit and vegetables for school lunch. We also make baby food with organic ingredients and no preservatives.",
-    "site/school-lunch.webp",
-    "School lunches with fresh fruit and vegetables",
-  ],
-];
-
-function menuPhoto(src: string, alt: string) {
-  const base = src.replace(/\.webp$/, "");
-  return `<img src="~/${src}" alt="${alt}" width="1448" height="1086"
-    srcset="~/${base}-640.webp 640w, ~/${base}-960.webp 960w, ~/${src} 1448w"
-    sizes="(max-width: 760px) 89vw, min(27.67vw, 473px)">`;
-}
-
 render(
   "menus",
   "Menus & dietary options",
-  "Plan a breakfast, lunch, dinner or snack menu with the St. Albans kitchen. Explore dietary options for your group.",
+  "Explore institutional and event catering menus with AtoZ Catering House.",
   `
 <div class="wrap block-pad">
-  <header class="page-title"><h1>On the menu</h1><p>Every menu starts with your group. Here are a few ways to fill a plate.</p></header>
-  <section aria-label="Meal ideas" class="plates grid">${menuItems.map(([title, copy, src, alt], i) => `<article data-reveal><div class="serving">${menuPhoto(src, alt)}</div><h2>${title}</h2><p>${copy}</p><a class="link" href="~/contact/?service=meals&amp;meal=${["breakfast", "lunch", "school"][i]}">Ask about ${["breakfast", "lunch or dinner", "school meals"][i]} ↗</a></article>`).join("")}</section>
+  <header class="page-title"><h1>Menus for your table</h1><p>Our institutional catering menus are distinct from the menus we plan for events, private and corporate catering, and food truck service.</p></header>
+  <div class="menu-groups">
+    <section><p class="eyebrow">Schools &amp; community programs</p><h2>Institutional menus</h2><p>Our on-staff registered dietitian plans menus around USDA meal patterns, allergies and special diets. Tell us about your program, age groups and meal schedule.</p><a class="link" href="~/contact/?service=meals">Ask about institutional menus ↗</a></section>
+    <section><p class="eyebrow">Gatherings &amp; celebrations</p><h2>Event &amp; catering menus</h2><p>Planning a corporate or private gathering, food truck event or catered celebration in our event space? Contact us to discuss a menu for your occasion.</p><a class="link" href="~/contact/?service=events">Ask about event menus ↗</a></section>
+  </div>
 </div>
-<section class="green"><div class="wrap block-pad home-services">
-  <h2>Dietary options</h2>
-  <div data-reveal><p>We offer halal-certified, vegetarian, gluten-free and organic menus. Pious, Ltd. prepares certified kosher meals under the supervision of the Five Towns &amp; Far Rockaway VAAD.</p><p>Share your group’s dietary needs with the kitchen when you inquire.</p>
-  <a href="~/contact/?service=meals" class="button">Plan your menu ↗</a></div>
-</div></section>
+<section class="green"><div class="wrap block-pad home-services"><h2>Dietary options</h2><div><p>We offer halal-certified, vegetarian, gluten-free and organic menus. Kosher meals are sourced from certified facilities.</p><p>Share your group’s dietary needs with the kitchen when you inquire.</p><a href="~/contact/?service=meals" class="button">Plan your menu ↗</a></div></div></section>
 ${seasoning}`,
 );
 
-const services = [
-  [
-    "schools",
-    "Schools &amp; daycare",
-    "We cook and deliver daily meals for daycare centers, charter schools, DOE schools and CACFP programs. On-site meal service is also available.",
-    "Tell us your age groups, meal periods and daily headcount.",
-    "meals",
-    fruit,
-    "Fruit and vegetables arranged in a rainbow-colored heart",
-  ],
-  [
-    "community",
-    "Community programs",
-    "We deliver daily meals to senior centers. For DHS residential programs, a professional chef and kitchen staff can manage your kitchen and cook on site.",
-    "Let us know your location, service schedule and whether you need on-site staff.",
-    "community",
-    delivery,
-    "Loading boxes for delivery",
-  ],
-  [
-    "events",
-    "Private &amp; corporate events",
-    "Bring everyone together at home, at the office or in an event space. We’ll plan a menu for your family celebration or company gathering.",
-    "Start with your date, venue and estimated guest count.",
-    "events",
-    chef,
-    dishes[3].alt,
-  ],
-] as const;
 render(
   "services",
   "Catering services",
-  "Daily meal delivery, on-site kitchen management and special event catering across New York.",
+  "Institutional meals, senior meal delivery, event catering and more from AtoZ Catering House.",
   `
-<header class="page-title wrap"><h1>Catering services</h1><p>Choose daily delivery, a staffed kitchen or a meal for one special occasion.</p></header>
-<div class="wrap services">${services
-    .map(
-      ([
-        id,
-        title,
-        copy,
-        tip,
-        service,
-        photo,
-        alt,
-      ]) => `<section id="${id}" class="service" data-reveal>
-${photoTag(photo, alt, "(max-width: 760px) 100vw, min(40vw, 676px)", id !== "schools")}<div>${drawing(id)}<h2>${title}</h2><p>${copy}</p><p>${tip}</p><a class="link" href="~/contact/?service=${service}">Start an inquiry ↗</a></div>
-</section>`,
-    )
-    .join("")}</div>`,
+<header class="page-title wrap"><h1>Food for every community</h1><p>Institutional catering is our main business. We also offer services for seniors, celebrations and dining together.</p></header>
+<div class="wrap services">
+<section id="institutional" class="institutional block-pad" data-reveal>
+  <div><p class="eyebrow">Our main service</p><h2>Institutional catering</h2><p>We prepare meals for CACFP daycares and senior centers, NSLP charter schools, DOE programs, DHS homeless shelters and private programs.</p><p>Our on-staff registered dietitian plans menus with USDA meal patterns and special dietary needs in mind. For CACFP and NSLP programs, we also help prepare for administrative reviews with menu documentation, production records and monthly compliance check-ins.</p><a class="button" href="~/contact/?service=meals">Discuss your program ↗</a><a class="link" href="~/menus/">Explore institutional menus ↗</a></div>
+  ${photoTag(delivery, "Loading boxes for delivery", "(max-width: 760px) 100vw, 45vw")}
+</section>
+<section id="seniors" class="service" data-reveal>${photoTag(delivery, "Loading boxes for delivery", "(max-width: 760px) 100vw, 40vw", true)}<div>${drawing("community")}<h2>Senior meal prep &amp; delivery</h2><p>We offer meal preparation and delivery services to seniors in our communities. Contact us to discuss your needs and location.</p><a class="link" href="~/contact/?service=seniors">Ask about senior meals ↗</a></div></section>
+<section id="events" class="service" data-reveal>${photoTag(chef, dishes[0].alt, "(max-width: 760px) 100vw, 40vw", true)}<div>${drawing("events")}<h2>Corporate &amp; private catering</h2><p>Bring people together for a company gathering or private celebration. We’ll discuss a menu for your occasion.</p><a class="link" href="~/contact/?service=events">Plan your gathering ↗</a></div></section>
+<section id="food-truck" class="service service-text" data-reveal><div>${drawing("events")}<h2>Special events food truck</h2><p>Bring our food truck on-site for your special event. Tell us your date, location and guest count.</p><a class="link" href="~/contact/?service=truck">Ask about the food truck ↗</a></div></section>
+<section id="event-space" class="service service-text" data-reveal><div>${drawing("events")}<h2>Event space &amp; catering</h2><p>Gather in our indoor or outdoor event space with catering services for your occasion.</p><a class="link" href="~/contact/?service=space">Ask about event space ↗</a></div></section>
+<section id="dine-in" class="service service-text" data-reveal><div>${drawing("community")}<h2>Full-service dine-in restaurant</h2><p>Join us for a meal at our Rockaway Park restaurant. Contact us for dining details.</p><a class="link" href="~/contact/?service=dining">Ask about dining ↗</a></div></section>
+</div>`,
 );
 
 render(
   "kitchen",
   "Our kitchen",
-  "Meet the St. Albans catering kitchen cooking for New Yorkers since 2008. Learn about our roots and house seasoning.",
+  "Meet the Rockaway Park catering kitchen cooking for New Yorkers since 2008. Learn about our roots and house seasoning.",
   `
-<section class="split kitchen"><div class="intro"><h1>Rooted in <em>St. Albans.</em></h1>
+<section class="split kitchen"><div class="intro"><h1>Rooted in <em>Queens.</em></h1>
 <p>We opened AtoZ Catering House in 2008 in Queens. Our kitchen cooks for New Yorkers at every age, from a baby’s first foods to lunches at the neighborhood senior center.</p>
 <p>For residential programs, our chefs can cook on site. For schools and daycare centers, we prepare meals each day and deliver them to your door.</p>
 <p>We’re a minority- and women-owned business certified by the New York &amp; New Jersey Minority Supplier Development Council.</p>
 <a class="link" href="~/services/">See who we serve ↗</a></div>
-${photoTag(chef, dishes[3].alt, splitSizes)}</section>
+${photoTag(chef, dishes[0].alt, splitSizes)}</section>
 ${credentials}${seasoning}`,
 );
 
 render(
   "contact",
   "Contact the kitchen",
-  "Plan catering with AtoZ in St. Albans. Call 917-856-8683 or prepare a menu request for the kitchen.",
+  "Plan catering with AtoZ in Rockaway Park. Call 917-856-8683 or prepare a menu request for the kitchen.",
   `
 <section class="wrap block-pad home-services contact">
 <div><h1>Let’s <em>talk food.</em></h1><p>Call our Queens kitchen or draft a request here. You’ll review it and send it from your email app.</p><div class="details">${contact}</div></div>
 <form id="inquiry">
-  <div class="ticket"><span>Kitchen inquiry</span><span>St. Albans, NY</span></div>
+  <div class="ticket"><span>Kitchen inquiry</span><span>Rockaway Park, NY</span></div>
   <label>Your name<input name="name" autocomplete="name" required maxlength="80" pattern=".*\\S.*"></label>
   <label>What are you planning?<select name="service">
-    <option value="meals">School or daycare meals</option><option value="community">Community meal service</option><option value="events">A special event</option><option value="seasoning">A jerk seasoning order</option><option value="other">Other catering request</option>
+    <option value="meals">Institutional catering</option><option value="seniors">Senior meal prep and delivery</option><option value="events">Corporate or private catering</option><option value="truck">Special events food truck</option><option value="space">Event space with catering</option><option value="dining">Dine-in restaurant</option><option value="seasoning">A jerk seasoning order</option><option value="other">Other catering request</option>
   </select></label>
   <label id="notes-label" for="notes">Tell us about your group</label><textarea required id="notes" name="notes" rows="5" maxlength="900"></textarea>
   <button class="button" type="submit">Prepare email →</button>

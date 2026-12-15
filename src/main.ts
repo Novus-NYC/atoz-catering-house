@@ -39,12 +39,7 @@ if (picture) {
   let index = 0;
   const show = photoSwitcher(picture);
   const caption = element<HTMLAnchorElement>("#gallery-caption");
-  const destinations = [
-    "menus/",
-    "menus/",
-    "menus/#seasoning",
-    "services/#events",
-  ];
+  const destinations = ["services/", "services/#institutional", "menus/#seasoning"];
   let angle = 0;
   const turn = (step: number) => {
     index = (index + step + dishes.length) % dishes.length;
@@ -62,7 +57,7 @@ if (picture) {
     show(src, slide.alt, null, () => {
       caption.textContent = slide.caption;
       caption.href = destinations[index];
-      element("#plate-count").textContent = `0${index + 1} / 04`;
+      element("#plate-count").textContent = `${index + 1} / ${dishes.length}`;
       angle += step * 45;
       animate(".seal svg:first-child", {
         rotate: angle,
@@ -98,7 +93,10 @@ if (form) {
   const notes = element<HTMLTextAreaElement>("#notes", form);
   const labels: Record<string, string> = {
     meals: "Age groups, meals per day and delivery location",
-    community: "Program, location, headcount and schedule",
+    seniors: "Location, meal needs and delivery schedule",
+    truck: "Date, location and guest count",
+    space: "Date, guest count and indoor or outdoor space",
+    dining: "How can we help with your visit?",
     events: "Date, venue, guest count and menu ideas",
     seasoning: "Quantity and preferred date",
     other: "How can we help?",

@@ -13,24 +13,7 @@ export const spices = photo("spices", wide, 4917 / 3445, "avif");
 export const chef = photo("chef", wide, 3 / 2);
 
 export const dishes = [
-  {
-    src: "site/jerk.webp",
-    alt: "Jerk chicken with plantains, rice and peas on a gingham table",
-    caption: "Jerk chicken, rice & peas",
-  },
-  {
-    src: "site/french-toast.webp",
-    alt: "A stack of French toast with berries and butter",
-    caption: "French toast & berries",
-  },
-  {
-    ...spices,
-    alt: "Fresh herbs and wooden spoons filled with spices",
-    caption: "From the spice shelf",
-  },
-  {
-    ...chef,
-    alt: "A chef carrying two freshly plated meals from the kitchen",
-    caption: "Ready to serve",
-  },
+  { ...chef, alt: "A chef carrying two freshly plated meals from the kitchen", caption: "Ready to serve" },
+  { ...delivery, alt: "Loading boxes for delivery", caption: "Meals on their way" },
+  { ...spices, alt: "Fresh herbs and wooden spoons filled with spices", caption: "From the spice shelf" },
 ] as const;

@@ -58,7 +58,7 @@ export function page(
   <meta charset="utf-8">
   <style>@view-transition { navigation: auto; }</style>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fff8e8">
+  <meta name="theme-color" content="#f8f7f1">
   <title>${slug ? name : brand + " | " + title}</title>
   <meta name="description" content="${description}">
   ${
@@ -78,10 +78,10 @@ export function page(
       telephone: "+19178568683",
       address: {
         "@type": "PostalAddress",
-        streetAddress: "199-21 Murdock Avenue",
-        addressLocality: "St. Albans",
+        streetAddress: "112-16 Rockaway Beach Boulevard",
+        addressLocality: "Rockaway Park",
         addressRegion: "NY",
-        postalCode: "11412",
+        postalCode: "11694",
         addressCountry: "US",
       },
     },
@@ -92,16 +92,16 @@ export function page(
   <meta property="og:title" content="${name}">
   <meta property="og:description" content="${description}">
   <meta property="og:url" content="${origin}/${path}">
-  <meta property="og:image" content="${origin}/compiled/share.jpg">
-  <meta property="og:image:alt" content="Jerk chicken with rice, peas and plantains">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
+  <meta property="og:image" content="${origin}/site/chef-1600.webp">
+  <meta property="og:image:alt" content="A chef carrying freshly plated meals">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="1067">
   <meta name="twitter:title" content="${name}">
   <meta name="twitter:description" content="${description}">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="${origin}/compiled/share.jpg">
-  <link rel="icon" href="~/site/mark.svg?v=2" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="~/site/apple-touch-icon.png">
+  <meta name="twitter:image" content="${origin}/site/chef-1600.webp">
+  <link rel="icon" href="~/site/client-logo.png" type="image/png">
+
   <link rel="preload" href="~/compiled/display.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="~/compiled/site.css">
   <script defer src="~/compiled/site.js"></script>

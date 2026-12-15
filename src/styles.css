@@ -2,10 +2,10 @@
 @source "../scripts/*.ts";
 @source "./*.ts";
 @theme {
-  --color-redhouse: #b22f1e;
-  --color-pine: #183f32;
-  --color-butter: #ffdf79;
-  --color-paper: #fff8e8;
+  --color-redhouse: #8b564f;
+  --color-pine: #344d47;
+  --color-butter: #e6d7b5;
+  --color-paper: #f8f7f1;
   --font-display: "House", Georgia, serif;
   --font-sans: "DM Sans", Arial, sans-serif;
 }
@@ -95,11 +95,11 @@
   }
   .brand {
     @apply inline-block text-redhouse;
-    width: clamp(155px, 14vw, 196px);
+    width: clamp(120px, 11vw, 150px);
     flex: none;
     vertical-align: middle;
   }
-  .brand svg {
+  .brand img {
     width: 100%;
     height: auto;
   }
@@ -387,7 +387,7 @@
   form {
     @apply rounded-2xl p-8 grid gap-5;
     min-width: 0;
-    background: #f6ecd2;
+    background: #eaece3;
   }
   form label {
     font-weight: 650;
@@ -925,8 +925,8 @@
     height: 24px;
     rotate: -5deg;
     background:
-      repeating-linear-gradient(0deg, #b22f1e55 0 6px, transparent 6px 12px),
-      repeating-linear-gradient(90deg, #b22f1e55 0 6px, transparent 6px 12px),
+      repeating-linear-gradient(0deg, #8b564f33 0 6px, transparent 6px 12px),
+      repeating-linear-gradient(90deg, #8b564f33 0 6px, transparent 6px 12px),
       var(--color-paper);
     clip-path: polygon(
       0% 0,
@@ -989,4 +989,19 @@
   #gallery-caption::before {
     bottom: -3px;
   }
+}
+
+@layer components {
+  .brand img { display: block; max-height: 78px; width: auto; max-width: 100%; }
+  footer .brand { background: #fff; border-radius: 8px; padding: 8px; }
+  .institutional { display: grid; grid-template-columns: 1fr 0.9fr; gap: 7%; align-items: center; border-top: 1px solid #344d4745; }
+  .institutional img { width: 100%; aspect-ratio: 1.15; object-fit: cover; border-radius: 12px; }
+  .institutional .button { margin-right: 1.2em; }
+  .service-text, .service-text:nth-child(even) { display: block; }
+  .service-text > div { max-width: 70ch; }
+  .menu-groups { display: grid; grid-template-columns: 1fr 1fr; gap: 3vw; }
+  .menu-groups section { padding: clamp(28px, 4vw, 64px); background: #e9ede5; border-radius: 12px; }
+  .menu-groups section + section { background: #f0e9df; }
+  .menu-groups h2 { font-size: clamp(34px, 3.5vw, 60px); }
+  @media (max-width: 760px) { .institutional, .menu-groups { grid-template-columns: 1fr; gap: 32px; } .brand img { max-height: 60px; } }
 }

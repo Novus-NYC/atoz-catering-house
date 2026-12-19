@@ -52,9 +52,11 @@
     line-height: 1.02;
     letter-spacing: -0.055em;
     text-wrap: balance;
+    overflow-wrap: anywhere;
   }
   h1 {
-    font-size: clamp(54px, 6.25vw, 118px);
+    /* The rem part lets headings grow with browser zoom. */
+    font-size: clamp(3.375rem, 1.5rem + 4.6vw, 7.375rem);
   }
   h2 {
     font-size: clamp(38px, 4.7vw, 80px);
@@ -284,6 +286,7 @@
     font-size: clamp(24px, 2.2vw, 41px);
     border-top: 1px solid #183f325c;
     line-height: 1.16;
+    overflow-wrap: anywhere;
     padding: 1em 0;
   }
   .choices a:last-child {
@@ -465,7 +468,7 @@
       left: -35px;
     }
     .intro h1 {
-      font-size: 6.15vw;
+      font-size: calc(1.25rem + 5vw);
     }
     .intro .lead {
       font-size: 17px;
@@ -475,6 +478,8 @@
     .mast .wrap {
       min-height: 70px;
       gap: 12px;
+      flex-wrap: wrap;
+      padding-block: 5px;
     }
     .mast nav {
       display: none;
@@ -494,10 +499,10 @@
     }
     .toggle {
       min-height: 44px;
-      order: 1;
+      margin-left: auto;
     }
     .mast .button {
-      margin-left: auto;
+      white-space: nowrap;
       gap: 0;
       font-size: 13px;
       min-height: 40px;
@@ -673,6 +678,7 @@
     color: var(--color-redhouse);
     font: italic 650 19vw/1 var(--font-display);
     letter-spacing: -0.07em;
+    overflow-wrap: anywhere;
   }
   .missing div p {
     margin: 22px 0;
@@ -1006,4 +1012,17 @@
   .team-grid strong { font-family: var(--font-display); font-size: 1.3em; }
   .team-grid span { line-height: 1.5; }
   @media (max-width: 760px) { .institutional-details, .team-grid { grid-template-columns: 1fr; } .institutional-details { gap: 42px; } }
+}
+
+/* Phones zoomed to about 130% and beyond: size headings so whole words fit. */
+@layer components {
+  @media (max-width: 300px) {
+    h1, .page-title h1 { font-size: 1.9rem; }
+    .intro h1, .contact h1 { font-size: 2.6rem; }
+    h2, .service h2, .institutional-details h2, .team h2 { font-size: 1.75rem; }
+    .menu-groups section { padding: 24px 14px; }
+    .menu-groups h2 { font-size: 1.5rem; }
+    .choices a { font-size: 1.25rem; }
+    .seal { width: 72px; font-size: 20px; }
+  }
 }

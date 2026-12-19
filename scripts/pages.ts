@@ -11,7 +11,7 @@ const links = [
 ];
 const contact = `<a href="mailto:atozcateringhouse@gmail.com">atozcateringhouse@gmail.com</a>
 <a href="tel:+19178568683">917-856-8683</a>
-<address>112-16 Rockaway Beach Boulevard<br>Rockaway Park, NY 11694</address>`;
+<address><a href="https://www.google.com/maps/search/?api=1&amp;query=112-16+Rockaway+Beach+Boulevard%2C+Rockaway+Park%2C+NY+11694">112-16 Rockaway Beach Boulevard<br>Rockaway Park, NY 11694</a></address>`;
 
 function render(
   slug: string,
@@ -44,7 +44,7 @@ function render(
     <nav aria-label="Footer">${navigation}<a href="~/contact/">Contact</a></nav>
     <div class="details">${contact}</div>
   </div>
-  <div class="foot-tail"><details><summary>Business identity notice</summary><p>AtoZ Catering House does not sell ice cream or operate ice cream trucks. If someone uses our name to offer these services, please contact our kitchen directly.</p></details><a href="https://novusnyc.org">Made by Novus</a></div>
+  <div class="foot-tail"><details><summary>Business identity notice</summary><p>AtoZ Catering House does not sell ice cream or operate ice cream trucks. If someone uses our name to offer these services, please contact our kitchen directly.</p></details><span>© 2026 AtoZ Catering House</span><a href="https://novusnyc.org">Made by Novus</a></div>
 </div></footer>`,
   );
 }
@@ -158,9 +158,8 @@ ${photoTag(chef, dishes[0].alt, splitSizes)}</section>
 ${credentials}
 <section class="wrap block-pad team" aria-labelledby="team-heading"><p class="eyebrow">The people behind the meals</p><h2 id="team-heading">Meet our team</h2><p>Our kitchen, office and delivery teams work together to support the programs we serve.</p><ul class="team-grid">
   <li><strong>Devon &amp; Taffarie</strong><span>Head chef / kitchen supervisor · Full-time</span></li>
-  <li><strong>Yvette</strong><span>Business manager · Full-time</span></li>
+  <li><strong>Yvette</strong><span>Business manager &amp; delivery coordinator · Full-time</span></li>
   <li><strong>Jaleesa &amp; Renee</strong><span>Business office · Part-time</span></li>
-  <li><strong>Yvette</strong><span>Delivery coordinator · Full-time</span></li>
   <li><strong>Kai</strong><span>Quality control manager · Full-time</span></li>
   <li><strong>Anita, RDN, CCMS</strong><span>Registered dietitian nutritionist and certified culinary medicine specialist · Full-time</span></li>
   <li><strong>Miska, Mark, Jeremy &amp; Ricardo</strong><span>Coordinators</span></li>

@@ -441,14 +441,15 @@
   }
   .foot-tail {
     @apply flex justify-between gap-6;
-    align-items: start;
+    align-items: baseline;
     margin-top: 3em;
     padding-top: 1.5em;
     border-top: 1px solid #ffffff45;
     font-size: 14px;
   }
-  .foot-tail a {
-    white-space: nowrap;
+  .foot-tail > :is(a, span) {
+    flex: none;
+    max-width: 100%;
   }
   .foot-tail p {
     margin-top: 1em;
@@ -578,11 +579,19 @@
       padding-top: 46px;
     }
     .foot-grid {
-      grid-template-columns: 1fr 1fr;
-      gap: 30px 6px;
+      grid-template-columns: 1fr;
+      gap: 30px;
     }
-    .foot-grid .details {
-      grid-column: 1/-1;
+    .foot-grid nav {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .foot-tail {
+      flex-wrap: wrap;
+      gap: 12px 24px;
+    }
+    .foot-tail details {
+      flex-basis: 100%;
     }
     .seasoning img {
       order: 1;
@@ -994,7 +1003,7 @@
 
 @layer components {
   .brand img { display: block; max-height: 78px; width: auto; max-width: 100%; }
-  footer .brand { background: #fff; border-radius: 8px; padding: 8px; }
+  footer .brand { width: auto; background: #fff; border-radius: 8px; padding: 8px 12px; }
   .institutional { display: grid; grid-template-columns: 1fr 0.9fr; gap: 7%; align-items: center; border-top: 1px solid #344d4745; }
   .institutional img { width: 100%; aspect-ratio: 1.15; object-fit: cover; border-radius: 12px; }
   .institutional .button { margin-right: 1.2em; }
@@ -1017,7 +1026,7 @@
   .team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; margin-top: 2em; background: #344d4745; border: 1px solid #344d4745; }
   .team-grid li { display: flex; flex-direction: column; gap: 0.5em; padding: 1.4em; background: var(--color-paper); }
   .team-grid strong { font-family: var(--font-display); font-size: 1.3em; }
-  .team-grid span { line-height: 1.5; }
+  .team-grid span { line-height: 1.5; text-wrap: balance; }
   @media (max-width: 760px) { .institutional-details, .team-grid { grid-template-columns: 1fr; } .institutional-details { gap: 42px; } }
 }
 

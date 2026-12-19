@@ -50,22 +50,29 @@ function render(
 }
 
 const credentials = `<ul class="credentials"><li>Minority &amp; women owned</li><li>CACFP approved vendor</li><li>DOE approved vendor</li></ul>`;
+function srcset(photo: Pick<typeof chef, "files">) {
+  return photo.files.map(({ width, src }) => `~/${src} ${width}w`).join(", ");
+}
+
 function photoTag(
   photo: typeof chef,
   alt: string,
   sizes: string,
   lazy = false,
 ) {
-  const srcset = photo.files
-    .map(({ width, src }) => `~/${src} ${width}w`)
-    .join(", ");
-  return `<img width="${photo.files.at(-1)!.width}" height="${Math.round(photo.files.at(-1)!.width / photo.ratio)}" src="~/${photo.src}" alt="${alt}" srcset="${srcset}" sizes="${sizes}"${lazy ? ' loading="lazy"' : ""}>`;
+  return `<img width="${photo.files.at(-1)!.width}" height="${Math.round(photo.files.at(-1)!.width / photo.ratio)}" src="~/${photo.src}" alt="${alt}" srcset="${srcset(photo)}" sizes="${sizes}"${lazy ? ' loading="lazy"' : ""}>`;
 }
 
 function stockPhoto(name: string, alt: string) {
-  return `<figure class="service-photo"><img src="~/site/${name}-stock.jpg" alt="${alt}" width="1400" height="933" loading="lazy"><figcaption>Illustrative photo</figcaption></figure>`;
+  const sources = [640, 1150]
+    .map((width) => `~/site/${name}-${width}.webp ${width}w`)
+    .join(", ");
+  return `<figure class="service-photo"><img src="~/site/${name}-stock.jpg" srcset="${sources}" sizes="(max-width: 760px) 89vw, 40vw" alt="${alt}" width="1400" height="933" loading="lazy"><figcaption>Illustrative photo</figcaption></figure>`;
 }
 
+// The hero crops its photo, so it needs a wider file than its frame.
+const heroSizes =
+  "(max-width: 760px) 128vw, max(750px, 50vw, min(72vw, 1275px))";
 const splitSizes = "(max-width: 760px) 100vw, max(50vw, min(65vw, 1020px))";
 const seasoning = `<section class="seasoning split" id="seasoning">
   ${photoTag(spices, dishes[2].alt, splitSizes, true)}
@@ -86,7 +93,7 @@ render(
     <div class="actions"><a class="button" href="~/services/#institutional">Institutional catering</a><a class="link" href="~/services/">Our services</a></div>
   </div>
   <figure class="hero-photo relative">
-    <div class="image-box"><img id="gallery-image" width="3000" height="2000" src="~/${dishes[0].src}" fetchpriority="high" alt="${dishes[0].alt}"></div>
+    <div class="image-box"><img id="gallery-image" width="3000" height="2000" src="~/${dishes[0].src}" srcset="${srcset(dishes[0])}" sizes="${heroSizes}" fetchpriority="high" alt="${dishes[0].alt}"></div>
     ${stamp}
     <figcaption><div class="plate-note"><span id="plate-count" aria-hidden="true">1 / 3</span><a id="gallery-caption" aria-live="polite" href="~/services/">${dishes[0].caption}</a></div>
     <div class="controls"><button data-step="-1" aria-label="Previous kitchen photo">${arrow("left")}</button><button data-step="1" aria-label="Next kitchen photo">${arrow("right")}</button></div></figcaption>

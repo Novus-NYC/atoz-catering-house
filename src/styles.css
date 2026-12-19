@@ -138,14 +138,6 @@
   .button:hover {
     @apply bg-pine;
   }
-  .button span {
-    font-size: 1.3em;
-    line-height: 1;
-    transition: transform 0.35s;
-  }
-  .button:hover span {
-    transform: translateX(3px);
-  }
   .link {
     @apply inline-flex items-center;
     min-height: 44px;
@@ -155,6 +147,14 @@
   }
   .link:hover {
     text-decoration-thickness: 2px;
+  }
+  .arrow {
+    width: 0.8em;
+    height: 0.8em;
+    flex: none;
+  }
+  .link .arrow {
+    margin-left: 0.4em;
   }
   .toggle,
   .mobile-only {
@@ -294,7 +294,7 @@
     transition: transform 0.35s;
   }
   .choices a:hover span {
-    transform: translate(3px, -3px);
+    transform: translateX(3px);
   }
   .page-title {
     text-align: center;
@@ -502,9 +502,6 @@
       font-size: 13px;
       min-height: 40px;
       padding: 9px 15px;
-    }
-    .mast .button span {
-      display: none;
     }
     .brand {
       width: min(38vw, 150px);
@@ -811,17 +808,8 @@
     gap: 8px;
     min-height: 24px;
     line-height: 1.25;
-  }
-  #gallery-caption:after {
-    content: "↗";
-    transition: translate 0.28s;
-  }
-  #gallery-caption:hover {
     text-decoration: underline;
     text-underline-offset: 4px;
-  }
-  #gallery-caption:hover:after {
-    translate: 2px -2px;
   }
   figcaption {
     background: linear-gradient(transparent, #130900b8 62%, #130900d6);

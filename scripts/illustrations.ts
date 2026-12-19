@@ -29,3 +29,13 @@ const drawings = {
 export function drawing(key: keyof typeof drawings) {
   return `<svg aria-hidden="true" class="dish-mark" viewBox="0 0 50 50" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${drawings[key]}</svg>`;
 }
+
+// Drawn icons keep arrows out of link names and stop phones showing emoji.
+const arrows = {
+  out: "M3.5 12.5l9-9M5.5 3.5h7v7",
+  right: "M2 8h12M9 3l5 5-5 5",
+  left: "M14 8H2M7 3L2 8l5 5",
+};
+export function arrow(direction: keyof typeof arrows) {
+  return `<svg aria-hidden="true" class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${arrows[direction]}"/></svg>`;
+}

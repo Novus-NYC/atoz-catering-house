@@ -219,7 +219,7 @@
     @apply absolute bg-butter text-pine font-display font-bold rounded-full grid place-content-center text-center;
     left: clamp(-85px, -4.8vw, -48px);
     top: 16%;
-    width: clamp(96px, 9.6vw, 170px);
+    width: clamp(104px, 10.2vw, 180px);
     aspect-ratio: 1;
     line-height: 1;
     font-size: clamp(26px, 2.8vw, 52px);
@@ -553,7 +553,7 @@
       top: 5%;
       left: auto;
       right: 4%;
-      width: 87px;
+      width: 100px;
       font-size: 25px;
     }
     .credentials {
@@ -797,7 +797,7 @@
   }
   .seal small {
     font-size: 0.28em;
-    letter-spacing: 0.04em;
+    letter-spacing: 0;
   }
   .plate-note {
     display: grid;
@@ -1023,6 +1023,6 @@
     .menu-groups section { padding: 24px 14px; }
     .menu-groups h2 { font-size: 1.5rem; }
     .choices a { font-size: 1.25rem; }
-    .seal { width: 72px; font-size: 20px; }
+    .seal { width: 80px; font-size: 20px; }
   }
 }

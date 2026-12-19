@@ -13,10 +13,14 @@ const toggle = element<HTMLButtonElement>(".toggle");
 const nav = element("#navigation");
 function menu(open: boolean) {
   toggle.setAttribute("aria-expanded", String(open));
-  toggle.textContent = open ? "Close" : "Menu";
   nav.classList.toggle("expanded", open);
 }
-toggle.onclick = () => menu(!nav.classList.contains("expanded"));
+toggle.onclick = () => {
+  const open = !nav.classList.contains("expanded");
+  menu(open);
+  // The links come before the button in the HTML, so start at the first one.
+  if (open) element("a", nav).focus();
+};
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && nav.classList.contains("expanded")) {
     menu(false);

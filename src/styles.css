@@ -498,10 +498,17 @@
       display: block;
     }
     .toggle {
+      width: 44px;
       min-height: 44px;
-      margin-left: auto;
+      margin-right: -10px;
+      padding: 10px;
+    }
+    .toggle[aria-expanded="false"] .cross,
+    .toggle[aria-expanded="true"] .bars {
+      display: none;
     }
     .mast .button {
+      margin-left: auto;
       white-space: nowrap;
       gap: 0;
       font-size: 13px;
@@ -1024,5 +1031,10 @@
     .menu-groups h2 { font-size: 1.5rem; }
     .choices a { font-size: 1.25rem; }
     .seal { width: 80px; font-size: 20px; }
+    .mast .brand { width: 60px; }
+  }
+  @media (max-width: 240px) {
+    .mast .brand { width: 100px; }
+    .mast .button { margin-left: 0; }
   }
 }

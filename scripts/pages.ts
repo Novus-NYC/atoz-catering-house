@@ -32,9 +32,9 @@ function render(
     `<header class="mast">
   <div class="wrap flex items-center justify-between">
     ${brand}
-    <button class="toggle" aria-controls="navigation" aria-expanded="false">Menu</button>
     <nav id="navigation" aria-label="Main navigation">${navigation}<a class="mobile-only" href="~/contact/">Contact</a></nav>
     <a class="button" href="~/contact/" ${slug === "contact" ? 'aria-current="page"' : ""}>Plan catering</a>
+    <button class="toggle" aria-label="Menu" aria-controls="navigation" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path class="bars" d="M3 6h18M3 12h18M3 18h18"/><path class="cross" d="M5 5l14 14M19 5L5 19"/></svg></button>
   </div>
 </header>
 <main id="main">${content}</main>

@@ -175,7 +175,8 @@ render(
 <div><h1>Let’s <em>talk food.</em></h1><p>Call our Queens kitchen to schedule a menu tasting or consultation, or draft a request here. You’ll review it and send it from your email app.</p><div class="details">${contact}</div></div>
 <form id="inquiry">
   <div class="ticket"><span>Kitchen inquiry</span><span>Rockaway Park, NY</span></div>
-  <label>Your name<input name="name" autocomplete="name" required maxlength="80" pattern=".*\\S.*"></label>
+  <p>All fields are required.</p>
+  <label>Your name<input name="name" autocomplete="name" required maxlength="80"></label>
   <label>What are you planning?<select name="service">
     <option value="meals">Institutional catering</option><option value="seniors">Senior meal prep and delivery</option><option value="events">Corporate or private catering</option><option value="truck">Special events food truck</option><option value="space">Event space with catering</option><option value="dining">Dine-in restaurant</option><option value="seasoning">A jerk seasoning order</option><option value="other">Other catering request</option>
   </select></label>

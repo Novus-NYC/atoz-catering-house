@@ -399,7 +399,7 @@
     @apply bg-paper block w-full px-4 py-3 rounded-lg font-normal;
     min-width: 0;
     font-size: 16px;
-    border: 1px solid #183f3280;
+    border: 1px solid #5f756e;
     margin-top: 8px;
   }
   form textarea {

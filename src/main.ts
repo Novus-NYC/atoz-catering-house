@@ -90,6 +90,7 @@ if (picture) {
 const form = document.querySelector<HTMLFormElement>("#inquiry");
 if (form) {
   const select = element<HTMLSelectElement>("select", form);
+  const nameField = element<HTMLInputElement>("input", form);
   const notes = element<HTMLTextAreaElement>("#notes", form);
   const labels: Record<string, string> = {
     meals: "Age groups, meals per day and delivery location",
@@ -116,18 +117,24 @@ if (form) {
   function refresh() {
     element("#notes-label").textContent = labels[select.value];
     draft.hidden = true;
+    nameField.setCustomValidity("");
     notes.setCustomValidity("");
   }
   refresh();
   form.oninput = refresh;
   form.onsubmit = (event) => {
     event.preventDefault();
+    if (!nameField.value.trim()) {
+      nameField.setCustomValidity("Please enter your name.");
+      nameField.reportValidity();
+      return;
+    }
     if (!notes.value.trim()) {
       notes.setCustomValidity("Please include a few details for the kitchen.");
       notes.reportValidity();
       return;
     }
-    const name = element<HTMLInputElement>("input", form).value.trim();
+    const name = nameField.value.trim();
     const subject = select.selectedOptions[0].textContent || "Catering inquiry";
     const message = `Hello AtoZ,\n\nI’m interested in the following service: ${subject}.\n\n${notes.value.trim()}\n\nThank you,\n${name}`;
     element("p", draft).textContent = message;

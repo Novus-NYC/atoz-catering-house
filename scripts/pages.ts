@@ -49,7 +49,14 @@ function render(
   );
 }
 
-const credentials = `<ul class="credentials"><li>Minority &amp; women owned</li><li>CACFP approved vendor</li><li>DOE approved vendor</li></ul>`;
+// Screen readers say some acronyms as words (DOE as "dough"), so give them other text.
+const spoken = (shown: string, read: string) =>
+  `<span aria-hidden="true">${shown}</span><span class="sr-only">${read}</span>`;
+const doe = spoken("DOE", "Department of Education");
+const cacfp = spoken("CACFP", "Child and Adult Care Food Program");
+// For the services page, which already spells out the full name.
+const cacfpLetters = spoken("CACFP", "C A C F P");
+const credentials = `<ul class="credentials"><li>Minority &amp; women owned</li><li><span>${cacfp} approved vendor</span></li><li><span>${doe} approved vendor</span></li></ul>`;
 function srcset(photo: Pick<typeof chef, "files">) {
   return photo.files.map(({ width, src }) => `~/${src} ${width}w`).join(", ");
 }
@@ -124,7 +131,7 @@ render(
     <section><p class="eyebrow">Gatherings &amp; celebrations</p><h2>Event &amp; catering menus</h2><p>Planning a corporate or private gathering, food truck event or catered celebration in our event space? Contact us to discuss a menu for your occasion.</p><a class="link" href="~/contact/?service=events">Ask about event menus</a></section>
   </div>
 </div>
-<section class="green"><div class="wrap block-pad home-services"><h2>Dietary options</h2><div><p>We offer halal-certified, vegetarian, gluten-free and organic menus. Kosher meals for CACFP childcare and adult care programs are sourced from local compliant, certified facilities.</p><p>Share your group’s dietary needs with the kitchen when you inquire.</p><a href="~/contact/?service=meals" class="button">Plan your menu</a></div></div></section>
+<section class="green"><div class="wrap block-pad home-services"><h2>Dietary options</h2><div><p>We offer halal-certified, vegetarian, gluten-free and organic menus. Kosher meals for ${cacfp} childcare and adult care programs are sourced from local compliant, certified facilities.</p><p>Share your group’s dietary needs with the kitchen when you inquire.</p><a href="~/contact/?service=meals" class="button">Plan your menu</a></div></div></section>
 ${seasoning}`,
 );
 
@@ -136,12 +143,12 @@ render(
 <header class="page-title wrap"><h1>Food for every community</h1><p>Institutional catering is our main business. We also offer services for seniors, celebrations and dining together.</p></header>
 <div class="wrap services">
 <section id="institutional" class="institutional block-pad" data-reveal>
-  <div><p class="eyebrow">Our main service</p><h2>Institutional catering</h2><p>We prepare meals for Child and Adult Care Food Program (CACFP) daycares and senior centers, National School Lunch Program (NSLP) charter schools, DOE programs, DHS homeless shelters and private programs. AtoZ is a DOE, CACFP, NSLP and DHS vendor.</p><p>Our on-staff registered dietitian plans menus with USDA meal patterns and special dietary needs in mind. For CACFP and NSLP programs, we also help prepare for administrative reviews each month.</p><a class="button" href="~/contact/?service=meals">Discuss your program</a><a class="link" href="~/menus/">Explore institutional menus</a></div>
+  <div><p class="eyebrow">Our main service</p><h2>Institutional catering</h2><p>We prepare meals for Child and Adult Care Food Program (${cacfpLetters}) daycares and senior centers, National School Lunch Program (NSLP) charter schools, ${doe} programs, DHS homeless shelters and private programs. AtoZ is a ${doe}, ${cacfpLetters}, NSLP and DHS vendor.</p><p>Our on-staff registered dietitian plans menus with USDA meal patterns and special dietary needs in mind. For ${cacfpLetters} and NSLP programs, we also help prepare for administrative reviews each month.</p><a class="button" href="~/contact/?service=meals">Discuss your program</a><a class="link" href="~/menus/">Explore institutional menus</a></div>
   ${stockPhoto("institutional", "A bowl of rice and vegetables")}
 </section>
 <section class="institutional-details block-pad" aria-label="Institutional meal support">
   <div><p class="eyebrow">Fresh from scratch</p><h2>Real food for growing minds</h2><p>Our kitchen cooks fresh from scratch each day, using whole, minimally processed ingredients. Menus feature seasonal fruits and vegetables, whole grains and lean proteins, with fewer additives and meals students want to eat.</p><p>Anita, RDN, CCMS, our on-staff registered dietitian and certified culinary medicine specialist, plans menus to meet or exceed USDA meal patterns, support healthy growth, energy and focus, accommodate allergies and special diets, and encourage lifelong healthy eating habits.</p></div>
-  <div><p class="eyebrow">Review-ready support</p><h2>Prepared every month</h2><p>We help CACFP and NSLP programs prepare for administrative reviews with:</p><ul><li>Menu and meal pattern documentation</li><li>Production records and nutrient analysis</li><li>Standardized recipes and product specifications</li><li>Allergy and special diet records</li><li>Monthly compliance check-ins</li></ul><a class="link" href="~/contact/?service=meals">Schedule a tasting or consultation</a></div>
+  <div><p class="eyebrow">Review-ready support</p><h2>Prepared every month</h2><p>We help ${cacfpLetters} and NSLP programs prepare for administrative reviews with:</p><ul><li>Menu and meal pattern documentation</li><li>Production records and nutrient analysis</li><li>Standardized recipes and product specifications</li><li>Allergy and special diet records</li><li>Monthly compliance check-ins</li></ul><a class="link" href="~/contact/?service=meals">Schedule a tasting or consultation</a></div>
 </section>
 <section id="seniors" class="service" data-reveal>${photoTag(delivery, "Loading boxes for delivery", "(max-width: 760px) 100vw, 40vw", true)}<div>${drawing("community")}<h2>Senior meal prep &amp; delivery</h2><p>We offer meal preparation and delivery services to seniors in our communities. Contact us to discuss your needs and location.</p><a class="link" href="~/contact/?service=seniors">Ask about senior meals</a></div></section>
 <section id="events" class="service" data-reveal>${photoTag(chef, dishes[0].alt, "(max-width: 760px) 100vw, 40vw", true)}<div>${drawing("events")}<h2>Corporate &amp; private catering</h2><p>Bring people together for a company gathering or private celebration. We’ll discuss a menu for your occasion.</p><a class="link" href="~/contact/?service=events">Plan your gathering</a></div></section>

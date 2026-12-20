@@ -102,6 +102,7 @@ export function page(
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="${origin}/compiled/share.jpg">
   <link rel="icon" href="~/site/favicon.png" type="image/png" sizes="64x64">
+  <link rel="apple-touch-icon" href="~/site/apple-touch-icon.png">
 
   <link rel="preload" href="~/compiled/display.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="~/compiled/site.css">

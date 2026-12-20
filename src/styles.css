@@ -52,9 +52,11 @@
     line-height: 1.02;
     letter-spacing: -0.055em;
     text-wrap: balance;
+    overflow-wrap: anywhere;
   }
   h1 {
-    font-size: clamp(54px, 6.25vw, 118px);
+    /* The rem part lets headings grow with browser zoom. */
+    font-size: clamp(3.375rem, 1.5rem + 4.6vw, 7.375rem);
   }
   h2 {
     font-size: clamp(38px, 4.7vw, 80px);
@@ -138,14 +140,6 @@
   .button:hover {
     @apply bg-pine;
   }
-  .button span {
-    font-size: 1.3em;
-    line-height: 1;
-    transition: transform 0.35s;
-  }
-  .button:hover span {
-    transform: translateX(3px);
-  }
   .link {
     @apply inline-flex items-center;
     min-height: 44px;
@@ -155,6 +149,14 @@
   }
   .link:hover {
     text-decoration-thickness: 2px;
+  }
+  .arrow {
+    width: 0.8em;
+    height: 0.8em;
+    flex: none;
+  }
+  .link .arrow {
+    margin-left: 0.4em;
   }
   .toggle,
   .mobile-only {
@@ -217,7 +219,7 @@
     @apply absolute bg-butter text-pine font-display font-bold rounded-full grid place-content-center text-center;
     left: clamp(-85px, -4.8vw, -48px);
     top: 16%;
-    width: clamp(96px, 9.6vw, 170px);
+    width: clamp(104px, 10.2vw, 180px);
     aspect-ratio: 1;
     line-height: 1;
     font-size: clamp(26px, 2.8vw, 52px);
@@ -284,6 +286,7 @@
     font-size: clamp(24px, 2.2vw, 41px);
     border-top: 1px solid #183f325c;
     line-height: 1.16;
+    overflow-wrap: anywhere;
     padding: 1em 0;
   }
   .choices a:last-child {
@@ -294,7 +297,7 @@
     transition: transform 0.35s;
   }
   .choices a:hover span {
-    transform: translate(3px, -3px);
+    transform: translateX(3px);
   }
   .page-title {
     text-align: center;
@@ -399,7 +402,7 @@
     @apply bg-paper block w-full px-4 py-3 rounded-lg font-normal;
     min-width: 0;
     font-size: 16px;
-    border: 1px solid #183f3280;
+    border: 1px solid #5f756e;
     margin-top: 8px;
   }
   form textarea {
@@ -438,14 +441,15 @@
   }
   .foot-tail {
     @apply flex justify-between gap-6;
-    align-items: start;
+    align-items: baseline;
     margin-top: 3em;
     padding-top: 1.5em;
     border-top: 1px solid #ffffff45;
     font-size: 14px;
   }
-  .foot-tail a {
-    white-space: nowrap;
+  .foot-tail > :is(a, span) {
+    flex: none;
+    max-width: 100%;
   }
   .foot-tail p {
     margin-top: 1em;
@@ -465,7 +469,7 @@
       left: -35px;
     }
     .intro h1 {
-      font-size: 6.15vw;
+      font-size: calc(1.25rem + 5vw);
     }
     .intro .lead {
       font-size: 17px;
@@ -475,6 +479,8 @@
     .mast .wrap {
       min-height: 70px;
       gap: 12px;
+      flex-wrap: wrap;
+      padding-block: 5px;
     }
     .mast nav {
       display: none;
@@ -493,18 +499,22 @@
       display: block;
     }
     .toggle {
+      width: 44px;
       min-height: 44px;
-      order: 1;
+      margin-right: -10px;
+      padding: 10px;
+    }
+    .toggle[aria-expanded="false"] .cross,
+    .toggle[aria-expanded="true"] .bars {
+      display: none;
     }
     .mast .button {
       margin-left: auto;
+      white-space: nowrap;
       gap: 0;
       font-size: 13px;
       min-height: 40px;
       padding: 9px 15px;
-    }
-    .mast .button span {
-      display: none;
     }
     .brand {
       width: min(38vw, 150px);
@@ -551,7 +561,7 @@
       top: 5%;
       left: auto;
       right: 4%;
-      width: 87px;
+      width: 100px;
       font-size: 25px;
     }
     .credentials {
@@ -569,11 +579,19 @@
       padding-top: 46px;
     }
     .foot-grid {
-      grid-template-columns: 1fr 1fr;
-      gap: 30px 6px;
+      grid-template-columns: 1fr;
+      gap: 30px;
     }
-    .foot-grid .details {
-      grid-column: 1/-1;
+    .foot-grid nav {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .foot-tail {
+      flex-wrap: wrap;
+      gap: 12px 24px;
+    }
+    .foot-tail details {
+      flex-basis: 100%;
     }
     .seasoning img {
       order: 1;
@@ -676,6 +694,7 @@
     color: var(--color-redhouse);
     font: italic 650 19vw/1 var(--font-display);
     letter-spacing: -0.07em;
+    overflow-wrap: anywhere;
   }
   .missing div p {
     margin: 22px 0;
@@ -794,7 +813,7 @@
   }
   .seal small {
     font-size: 0.28em;
-    letter-spacing: 0.04em;
+    letter-spacing: 0;
   }
   .plate-note {
     display: grid;
@@ -811,17 +830,8 @@
     gap: 8px;
     min-height: 24px;
     line-height: 1.25;
-  }
-  #gallery-caption:after {
-    content: "↗";
-    transition: translate 0.28s;
-  }
-  #gallery-caption:hover {
     text-decoration: underline;
     text-underline-offset: 4px;
-  }
-  #gallery-caption:hover:after {
-    translate: 2px -2px;
   }
   figcaption {
     background: linear-gradient(transparent, #130900b8 62%, #130900d6);
@@ -993,7 +1003,7 @@
 
 @layer components {
   .brand img { display: block; max-height: 78px; width: auto; max-width: 100%; }
-  footer .brand { background: #fff; border-radius: 8px; padding: 8px; }
+  footer .brand { width: auto; background: #fff; border-radius: 8px; padding: 8px 12px; }
   .institutional { display: grid; grid-template-columns: 1fr 0.9fr; gap: 7%; align-items: center; border-top: 1px solid #344d4745; }
   .institutional img { width: 100%; aspect-ratio: 1.15; object-fit: cover; border-radius: 12px; }
   .institutional .button { margin-right: 1.2em; }
@@ -1016,6 +1026,24 @@
   .team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; margin-top: 2em; background: #344d4745; border: 1px solid #344d4745; }
   .team-grid li { display: flex; flex-direction: column; gap: 0.5em; padding: 1.4em; background: var(--color-paper); }
   .team-grid strong { font-family: var(--font-display); font-size: 1.3em; }
-  .team-grid span { line-height: 1.5; }
+  .team-grid span { line-height: 1.5; text-wrap: balance; }
   @media (max-width: 760px) { .institutional-details, .team-grid { grid-template-columns: 1fr; } .institutional-details { gap: 42px; } }
+}
+
+/* Phones zoomed to about 130% and beyond: size headings so whole words fit. */
+@layer components {
+  @media (max-width: 300px) {
+    h1, .page-title h1 { font-size: 1.9rem; }
+    .intro h1, .contact h1 { font-size: 2.6rem; }
+    h2, .service h2, .institutional-details h2, .team h2 { font-size: 1.75rem; }
+    .menu-groups section { padding: 24px 14px; }
+    .menu-groups h2 { font-size: 1.5rem; }
+    .choices a { font-size: 1.25rem; }
+    .seal { width: 80px; font-size: 20px; }
+    .mast .brand { width: 60px; }
+  }
+  @media (max-width: 240px) {
+    .mast .brand { width: 100px; }
+    .mast .button { margin-left: 0; }
+  }
 }

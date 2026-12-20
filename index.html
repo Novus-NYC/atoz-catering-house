@@ -14,15 +14,17 @@
   <meta property="og:title" content="AtoZ Catering House">
   <meta property="og:description" content="Scratch-made meals for New York schools, community programs and celebrations. Based in Rockaway Park, Queens since 2008.">
   <meta property="og:url" content="https://atoz-catering-house-v34a.vercel.app/">
-  <meta property="og:image" content="https://atoz-catering-house-v34a.vercel.app/site/chef-1600.webp">
-  <meta property="og:image:alt" content="A chef carrying freshly plated meals">
-  <meta property="og:image:width" content="1600">
-  <meta property="og:image:height" content="1067">
+  <meta property="og:image" content="https://atoz-catering-house-v34a.vercel.app/compiled/share.jpg">
+  <meta property="og:image:alt" content="AtoZ Catering House: Catering with a little Queens soul. Schools, community programs and events.">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:title" content="AtoZ Catering House">
   <meta name="twitter:description" content="Scratch-made meals for New York schools, community programs and celebrations. Based in Rockaway Park, Queens since 2008.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://atoz-catering-house-v34a.vercel.app/site/chef-1600.webp">
-  <link rel="icon" href="./site/client-logo.png" type="image/png">
+  <meta name="twitter:image" content="https://atoz-catering-house-v34a.vercel.app/compiled/share.jpg">
+  <link rel="icon" href="./site/favicon.png" type="image/png" sizes="64x64">
+  <link rel="apple-touch-icon" href="./site/apple-touch-icon.png">
 
   <link rel="preload" href="./compiled/display.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./compiled/site.css">
@@ -33,11 +35,12 @@
   <header class="mast">
   <div class="wrap flex items-center justify-between">
     <a class="brand" href="./" aria-label="AtoZ Catering House home"><img src="./site/client-logo.png" width="160" height="97" alt="AtoZ Catering House"></a>
-    <button class="toggle" aria-controls="navigation" aria-expanded="false">Menu</button>
-    <nav id="navigation" aria-label="Main navigation"><a href="./menus/" >Menus</a>
+    <nav id="navigation" aria-label="Main navigation"><a href="./" aria-current="page">Home</a>
+<a href="./menus/" >Menus</a>
 <a href="./services/" >Services</a>
 <a href="./kitchen/" >Our kitchen</a><a class="mobile-only" href="./contact/">Contact</a></nav>
-    <a class="button" href="./contact/" >Plan catering <span aria-hidden="true">↗</span></a>
+    <a class="button" href="./contact/" >Plan catering</a>
+    <button class="toggle" aria-label="Menu" aria-controls="navigation" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path class="bars" d="M3 6h18M3 12h18M3 18h18"/><path class="cross" d="M5 5l14 14M19 5L5 19"/></svg></button>
   </div>
 </header>
 <main id="main">
@@ -46,45 +49,46 @@
     <p class="eyebrow">Rockaway Park, Queens</p>
     <h1><span>Catering</span> <span>with a little</span> <em>Queens soul.<svg aria-hidden="true" viewBox="0 0 276 17"><path d="M3 14 Q118 -3 273 7 Q209 6 148 13"/></svg></em></h1>
     <p class="lead">Scratch-cooked meals for schools, daycares, senior centers and community programs, with catering for gatherings of every kind.</p>
-    <div class="actions"><a class="button" href="./services/#institutional">Institutional catering <span aria-hidden="true">→</span></a><a class="link" href="./services/">Our services</a></div>
+    <div class="actions"><a class="button" href="./services/#institutional">Institutional catering</a><a class="link" href="./services/">Our services</a></div>
   </div>
   <figure class="hero-photo relative">
-    <div class="image-box"><img id="gallery-image" width="3000" height="2000" src="./site/chef-3000.webp" fetchpriority="high" alt="A chef carrying two freshly plated meals from the kitchen"></div>
-    <div class="seal">
+    <div class="image-box"><img id="gallery-image" width="3000" height="2000" src="./site/chef-3000.webp" srcset="./site/chef-640.webp 640w, ./site/chef-960.webp 960w, ./site/chef-1600.webp 1600w, ./site/chef-2400.webp 2400w, ./site/chef-3000.webp 3000w" sizes="(max-width: 760px) 128vw, max(750px, 50vw, min(72vw, 1275px))" fetchpriority="high" alt="A chef carrying two freshly plated meals from the kitchen"></div>
+    <div class="seal" role="img" aria-label="Cooking since 2008">
   <svg viewBox="0 0 100 100" aria-hidden="true">
     <path fill="var(--color-butter)" d="M99.80 46.93 Q103.00 50.00 99.80 53.07 96.60 56.13 98.90 59.93 101.19 63.72 97.31 65.85 93.42 67.99 94.66 72.24 95.90 76.50 91.59 77.56 87.29 78.61 87.38 83.04 87.48 87.48 83.04 87.38 78.61 87.29 77.56 91.59 76.50 95.90 72.24 94.66 67.99 93.42 65.85 97.31 63.72 101.19 59.93 98.90 56.13 96.60 53.07 99.80 50.00 103.00 46.93 99.80 43.87 96.60 40.07 98.90 36.28 101.19 34.15 97.31 32.01 93.42 27.76 94.66 23.50 95.90 22.44 91.59 21.39 87.29 16.96 87.38 12.52 87.48 12.62 83.04 12.71 78.61 8.41 77.56 4.10 76.50 5.34 72.24 6.58 67.99 2.69 65.85 -1.19 63.72 1.10 59.93 3.40 56.13 0.20 53.07 -3.00 50.00 0.20 46.93 3.40 43.87 1.10 40.07 -1.19 36.28 2.69 34.15 6.58 32.01 5.34 27.76 4.10 23.50 8.41 22.44 12.71 21.39 12.62 16.96 12.52 12.52 16.96 12.62 21.39 12.71 22.44 8.41 23.50 4.10 27.76 5.34 32.01 6.58 34.15 2.69 36.28 -1.19 40.07 1.10 43.87 3.40 46.93 0.20 50.00 -3.00 53.07 0.20 56.13 3.40 59.93 1.10 63.72 -1.19 65.85 2.69 67.99 6.58 72.24 5.34 76.50 4.10 77.56 8.41 78.61 12.71 83.04 12.62 87.48 12.52 87.38 16.96 87.29 21.39 91.59 22.44 95.90 23.50 94.66 27.76 93.42 32.01 97.31 34.15 101.19 36.28 98.90 40.07 96.60 43.87 99.80 46.93Z"/>
     <circle cx="50" cy="50" r="42" fill="none" stroke="currentColor" stroke-width=".85"/>
     <circle cx="50" cy="50" r="39.5" fill="none" stroke="currentColor" stroke-dasharray=".8 2.6"/>
   </svg>
-  <small>Cooking since</small>2008
+  <small aria-hidden="true">Cooking since</small><span aria-hidden="true">2008</span>
   <svg class="stamp-heart" viewBox="0 0 20 16" aria-hidden="true"><path fill="currentColor" d="M10 16C6 13 1 10 1 5a5 5 0 0 1 9-2 5 5 0 0 1 9 2c0 5-5 8-9 11"/></svg>
 </div>
     <figcaption><div class="plate-note"><span id="plate-count" aria-hidden="true">1 / 3</span><a id="gallery-caption" aria-live="polite" href="./services/">Ready to serve</a></div>
-    <div class="controls"><button data-step="-1" aria-label="Previous kitchen photo">←</button><button data-step="1" aria-label="Next kitchen photo">→</button></div></figcaption>
+    <div class="controls"><button data-step="-1" aria-label="Previous kitchen photo"><svg aria-hidden="true" class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 8H2M7 3L2 8l5 5"/></svg></button><button data-step="1" aria-label="Next kitchen photo"><svg aria-hidden="true" class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h12M9 3l5 5-5 5"/></svg></button></div></figcaption>
   </figure>
 </section>
-<ul class="credentials"><li>Minority &amp; women owned</li><li>CACFP approved vendor</li><li>DOE approved vendor</li></ul>
+<ul class="credentials"><li>Minority &amp; women owned</li><li><span><span aria-hidden="true">CACFP</span><span class="sr-only">Child and Adult Care Food Program</span> approved vendor</span></li><li><span><span aria-hidden="true">DOE</span><span class="sr-only">Department of Education</span> approved vendor</span></li></ul>
 <section class="wrap block-pad home-services">
-  <div data-reveal><p class="eyebrow">Our main service</p><h2>Meals for the communities you serve.</h2><p>Institutional catering is at the heart of our kitchen. We support schools, daycares, senior centers, shelters and private programs with meals planned for their communities.</p><a class="link" href="./services/#institutional">Explore institutional catering ↗</a></div>
+  <div data-reveal><p class="eyebrow">Our main service</p><h2>Meals for the communities you serve.</h2><p>Institutional catering is at the heart of our kitchen. We support schools, daycares, senior centers, shelters and private programs with meals planned for their communities.</p><a class="link" href="./services/#institutional">Explore institutional catering</a></div>
   <div class="choices" data-reveal>
-    <a href="./services/#seniors"><svg aria-hidden="true" class="dish-mark" viewBox="0 0 50 50" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 24h44c-2 10-10 17-22 17S5 34 3 24Zm13 20h18M6 29h38M25 19c-4-4-10-7-10-11 0-6 7-6 10-2 3-4 10-4 10 2 0 4-6 7-10 11ZM6 11l4 4m34-4-4 4"/></svg>Senior meal delivery <span>↗</span></a>
-    <a href="./services/#events"><svg aria-hidden="true" class="dish-mark" viewBox="0 0 50 50" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 31h40l-6 6H11ZM9 27a16 16 0 0 1 32 0ZM22 10a3 3 0 1 1 6 0M15 22q1-4 5-5M5 10l4 4m36-4-4 4M12 4l3 4m23-4-3 4M17 41h16"/></svg>Corporate &amp; private catering <span>↗</span></a>
-    <a href="./services/#food-truck"><svg aria-hidden="true" class="dish-mark" viewBox="0 0 50 50" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 31h40l-6 6H11ZM9 27a16 16 0 0 1 32 0ZM22 10a3 3 0 1 1 6 0M15 22q1-4 5-5M5 10l4 4m36-4-4 4M12 4l3 4m23-4-3 4M17 41h16"/></svg>Special events food truck <span>↗</span></a>
-    <a href="./services/#event-space"><svg aria-hidden="true" class="dish-mark" viewBox="0 0 50 50" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 31h40l-6 6H11ZM9 27a16 16 0 0 1 32 0ZM22 10a3 3 0 1 1 6 0M15 22q1-4 5-5M5 10l4 4m36-4-4 4M12 4l3 4m23-4-3 4M17 41h16"/></svg>Event space &amp; catering <span>↗</span></a>
-    <a href="./services/#dine-in"><svg aria-hidden="true" class="dish-mark" viewBox="0 0 50 50" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 24h44c-2 10-10 17-22 17S5 34 3 24Zm13 20h18M6 29h38M25 19c-4-4-10-7-10-11 0-6 7-6 10-2 3-4 10-4 10 2 0 4-6 7-10 11ZM6 11l4 4m34-4-4 4"/></svg>Dine-in restaurant <span>↗</span></a>
+    <a href="./services/#seniors"><svg aria-hidden="true" class="dish-mark" viewBox="0 0 50 50" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 24h44c-2 10-10 17-22 17S5 34 3 24Zm13 20h18M6 29h38M25 19c-4-4-10-7-10-11 0-6 7-6 10-2 3-4 10-4 10 2 0 4-6 7-10 11ZM6 11l4 4m34-4-4 4"/></svg>Senior meal delivery <span><svg aria-hidden="true" class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h12M9 3l5 5-5 5"/></svg></span></a>
+    <a href="./services/#events"><svg aria-hidden="true" class="dish-mark" viewBox="0 0 50 50" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 31h40l-6 6H11ZM9 27a16 16 0 0 1 32 0ZM22 10a3 3 0 1 1 6 0M15 22q1-4 5-5M5 10l4 4m36-4-4 4M12 4l3 4m23-4-3 4M17 41h16"/></svg>Corporate &amp; private catering <span><svg aria-hidden="true" class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h12M9 3l5 5-5 5"/></svg></span></a>
+    <a href="./services/#food-truck"><svg aria-hidden="true" class="dish-mark" viewBox="0 0 50 50" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 31h40l-6 6H11ZM9 27a16 16 0 0 1 32 0ZM22 10a3 3 0 1 1 6 0M15 22q1-4 5-5M5 10l4 4m36-4-4 4M12 4l3 4m23-4-3 4M17 41h16"/></svg>Special events food truck <span><svg aria-hidden="true" class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h12M9 3l5 5-5 5"/></svg></span></a>
+    <a href="./services/#event-space"><svg aria-hidden="true" class="dish-mark" viewBox="0 0 50 50" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 31h40l-6 6H11ZM9 27a16 16 0 0 1 32 0ZM22 10a3 3 0 1 1 6 0M15 22q1-4 5-5M5 10l4 4m36-4-4 4M12 4l3 4m23-4-3 4M17 41h16"/></svg>Event space &amp; catering <span><svg aria-hidden="true" class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h12M9 3l5 5-5 5"/></svg></span></a>
+    <a href="./services/#dine-in"><svg aria-hidden="true" class="dish-mark" viewBox="0 0 50 50" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 24h44c-2 10-10 17-22 17S5 34 3 24Zm13 20h18M6 29h38M25 19c-4-4-10-7-10-11 0-6 7-6 10-2 3-4 10-4 10 2 0 4-6 7-10 11ZM6 11l4 4m34-4-4 4"/></svg>Dine-in restaurant <span><svg aria-hidden="true" class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h12M9 3l5 5-5 5"/></svg></span></a>
   </div>
 </section></main>
 <footer><div class="wrap">
   <div class="foot-grid grid">
     <div><a class="brand" href="./" aria-label="AtoZ Catering House home"><img src="./site/client-logo.png" width="160" height="97" alt="AtoZ Catering House"></a><p>Rockaway Park, Queens · Since 2008</p></div>
-    <nav aria-label="Footer"><a href="./menus/" >Menus</a>
+    <nav aria-label="Footer"><a href="./" aria-current="page">Home</a>
+<a href="./menus/" >Menus</a>
 <a href="./services/" >Services</a>
 <a href="./kitchen/" >Our kitchen</a><a href="./contact/">Contact</a></nav>
     <div class="details"><a href="mailto:atozcateringhouse@gmail.com">atozcateringhouse@gmail.com</a>
 <a href="tel:+19178568683">917-856-8683</a>
-<address>112-16 Rockaway Beach Boulevard<br>Rockaway Park, NY 11694</address></div>
+<address><a href="https://www.google.com/maps/search/?api=1&amp;query=112-16+Rockaway+Beach+Boulevard%2C+Rockaway+Park%2C+NY+11694">112-16 Rockaway Beach Boulevard<br>Rockaway Park, NY 11694</a></address></div>
   </div>
-  <div class="foot-tail"><details><summary>Business identity notice</summary><p>AtoZ Catering House does not sell ice cream or operate ice cream trucks. If someone uses our name to offer these services, please contact our kitchen directly.</p></details><a href="https://novusnyc.org">Made by Novus</a></div>
+  <div class="foot-tail"><details><summary>Business identity notice</summary><p>AtoZ Catering House does not sell ice cream or operate ice cream trucks. If someone uses our name to offer these services, please contact our kitchen directly.</p></details><span>© 2026 AtoZ Catering House</span><a href="https://novusnyc.org">Made by Novus</a></div>
 </div></footer>
 </body>
 </html>

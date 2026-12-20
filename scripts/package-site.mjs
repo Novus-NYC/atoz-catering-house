@@ -1,7 +1,7 @@
 import { cp, mkdir, rm } from "node:fs/promises";
 import { dirname, join } from "node:path";
 
-// Assemble a standalone copy with the original mirrors and their relative URLs.
+// Assemble the public site. The old Wix mirrors stay in the repo, unpublished.
 const files = [
   "index.html",
   "404.html",
@@ -14,8 +14,6 @@ const files = [
   "compiled",
   "site",
   "assets",
-  "archived-home.html",
-  "blank-page.html",
 ];
 await rm("dist", { recursive: true, force: true });
 for (const file of files) {

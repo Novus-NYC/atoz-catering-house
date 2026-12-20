@@ -92,15 +92,17 @@ export function page(
   <meta property="og:title" content="${name}">
   <meta property="og:description" content="${description}">
   <meta property="og:url" content="${origin}/${path}">
-  <meta property="og:image" content="${origin}/site/chef-1600.webp">
-  <meta property="og:image:alt" content="A chef carrying freshly plated meals">
-  <meta property="og:image:width" content="1600">
-  <meta property="og:image:height" content="1067">
+  <meta property="og:image" content="${origin}/compiled/share.jpg">
+  <meta property="og:image:alt" content="AtoZ Catering House: Catering with a little Queens soul. Schools, community programs and events.">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:title" content="${name}">
   <meta name="twitter:description" content="${description}">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="${origin}/site/chef-1600.webp">
-  <link rel="icon" href="~/site/client-logo.png" type="image/png">
+  <meta name="twitter:image" content="${origin}/compiled/share.jpg">
+  <link rel="icon" href="~/site/favicon.png" type="image/png" sizes="64x64">
+  <link rel="apple-touch-icon" href="~/site/apple-touch-icon.png">
 
   <link rel="preload" href="~/compiled/display.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="~/compiled/site.css">
